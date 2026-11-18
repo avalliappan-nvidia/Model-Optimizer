@@ -82,7 +82,8 @@ def bypass(
     before quantizing the student. These patterns exclude frozen routing gates.
 
     Returns:
-        The supplied student, finalized for ordinary ModelOpt save/export.
+        The supplied student, finalized in its original placement. Unsharded students
+        support ordinary ModelOpt save/export.
     """
     if (
         torch.distributed.is_initialized()
