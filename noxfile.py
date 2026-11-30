@@ -263,6 +263,7 @@ def bypass(session):
     session.install("-e", ".[dev-test,dev-fla]", *requirements)
     paths = [
         "tests/unit/torch/distill/test_bypass.py",
+        "tests/unit/torch/distill/test_bypass_diagnostics.py",
         "tests/unit/torch/models/test_model_specs.py",
         "tests/unit/torch/models/test_specs_vs_transformers.py",
         "tests/unit/torch/models/test_deepseek_v41_hf.py",
