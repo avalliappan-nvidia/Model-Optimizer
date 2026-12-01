@@ -1119,7 +1119,8 @@ def quantize_main(
         refusals = {
             "layerwise calibration": is_layerwise or args.layerwise_export or preset_layerwise,
             "multimodal models": is_multimodal_model(full_model) or spec.vlm_wrapper,
-            "models that cannot generate": spec.generation_unsupported,
+            "models that cannot generate": spec.generation_unsupported
+            or not full_model.can_generate(),
             # Scoring feeds prompt and continuation as one decoder-only sequence.
             "encoder-decoder models": getattr(full_model.config, "is_encoder_decoder", False),
             "a tokenizer without a pad or EOS token": tokenizer is None

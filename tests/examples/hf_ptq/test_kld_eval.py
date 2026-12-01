@@ -65,6 +65,22 @@ def test_reference_is_one_greedy_continuation_per_prompt_whatever_the_generation
 
     model.generation_config.num_beams = 2
     model.generation_config.num_return_sequences = 2
+    model.generation_config.return_dict_in_generate = True
     reference = kld_eval.collect_reference(model, PROMPTS, **options)
 
     assert [s.continuation for s in reference] == [s.continuation for s in greedy]
+
+
+def test_conditional_top_k_kl_ignores_probability_moved_outside_the_top_k():
+    model = get_tiny_qwen3().eval()
+    options = {"pad_token_id": 0, "max_new_tokens": 8, "generation_batch_size": 2}
+    options |= {"score_tokens": 4, "seed": 7}
+    top_1 = kld_eval.collect_reference(model, PROMPTS, top_k=1, **options)
+    top_16 = kld_eval.collect_reference(model, PROMPTS, top_k=16, **options)
+
+    with torch.no_grad():
+        model.lm_head.weight.normal_()  # the model now prefers other tokens
+
+    # Renormalized over one token, both distributions are certain of it: the score cannot move.
+    assert kld_eval.score(model, top_1) == pytest.approx(0.0, abs=1e-6)
+    assert kld_eval.score(model, top_16) > 1e-3

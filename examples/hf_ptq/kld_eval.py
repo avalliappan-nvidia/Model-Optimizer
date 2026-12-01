@@ -95,6 +95,7 @@ def collect_reference(
         do_sample=False,
         num_beams=1,
         num_return_sequences=1,
+        return_dict_in_generate=False,
         max_new_tokens=max_new_tokens,
         pad_token_id=pad_token_id,
         temperature=None,
@@ -160,6 +161,12 @@ def _generate(model, prompts, generation, pad_token_id):
     sequences = model.generate(
         input_ids=input_ids, attention_mask=attention_mask, generation_config=generation
     )
+    # The caller pairs rows with prompts by position, so anything else would mispair silently.
+    if not isinstance(sequences, torch.Tensor) or sequences.shape[0] != len(prompts):
+        raise RuntimeError(
+            f"generate returned {type(sequences).__name__} with {len(sequences)} rows for "
+            f"{len(prompts)} prompts; --kld_eval needs one greedy continuation per prompt."
+        )
     return sequences[:, width:].tolist()
 
 
