@@ -268,6 +268,7 @@ def bypass(session):
         "tests/unit/torch/models/test_deepseek_v41_hf.py",
         "tests/unit/torch/models/test_kimi_k31_hf.py",
         "tests/unit/torch/models/test_step5_hf.py",
+        "tests/unit/torch/models/test_mimo_v2_hf.py",
         "tests/gpu/torch/distill/test_bypass.py",
         "tests/gpu/torch/distill/plugins/test_bypass_transformers.py",
         "tests/gpu/torch/distill/plugins/test_bypass_families.py",
