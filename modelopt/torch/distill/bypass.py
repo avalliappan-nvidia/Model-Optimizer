@@ -68,8 +68,11 @@ def bypass(
     if getattr(getattr(student, "config", None), "model_type", None):
         from .plugins.transformers import TransformersBypassAdapter
 
-        adapter = TransformersBypassAdapter()
+        adapter = TransformersBypassAdapter(device_mesh)
+        adapter.adopt(student)
     else:
+        if device_mesh is not None:
+            raise ValueError("Generic Torch mesh adoption requires the distributed Bypass runtime")
         adapter = ModuleBypassAdapter()
     units = adapter.resolve_units(student, teacher, config)
     plan = plan_iq_repair(
