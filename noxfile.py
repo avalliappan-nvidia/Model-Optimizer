@@ -259,6 +259,8 @@ def bypass(session):
         "torchvision~=0.29.0",
         "transformers~=5.23.0",
         "accelerate>=1.6.0",
+        "-r",
+        "examples/bypass/requirements.txt",
     ]
     session.install("-e", ".[dev-test,dev-fla]", *requirements)
     paths = [
@@ -278,6 +280,7 @@ def bypass(session):
         "tests/gpu/torch/models/test_deepseek_v41_placement.py",
         "tests/gpu/torch/quantization/test_repair.py",
         "tests/gpu/torch/quantization/test_repair_formats.py",
+        "tests/examples/bypass",
     ]
     # One collection lets selectors span groups. Importlib disambiguates same-named test modules.
     session.run(
