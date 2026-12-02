@@ -136,6 +136,8 @@ class _ReplayFacts:
 class TransformersBypassAdapter(ModuleBypassAdapter):
     """Adopt native text decoders and caller-owned placement, without a family registry."""
 
+    _checkpoint_dependencies = ("transformers",)
+
     def __init__(self, device_mesh=None):
         """Require the tested integration version only when this adapter is used."""
         _require_transformers()
