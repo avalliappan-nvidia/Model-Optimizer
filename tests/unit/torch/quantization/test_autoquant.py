@@ -55,6 +55,7 @@ from modelopt.torch.quantization.config import (
     _default_disabled_quantizer_cfg,
     _load_quantizer_attribute_dict,
 )
+from modelopt.torch.quantization.utils import is_quantized
 from modelopt.torch.utils import safe_load, safe_save
 from modelopt.torch.utils.distributed import DistributedProcessGroup, ParallelState
 
@@ -2269,6 +2270,34 @@ def test_auto_quantize_checkpoint_rejects_changed_fixed_ptq_baseline(tmp_path):
     run(mtq.INT4_BLOCKWISE_WEIGHT_ONLY_CFG)
     with pytest.raises(ValueError, match="fixed_quantization_config does not match"):
         run(mtq.FP8_DEFAULT_CFG)
+
+
+def test_auto_quantize_refused_checkpoint_leaves_the_model_unconverted(tmp_path):
+    def run(model, formats, checkpoint_path):
+        return mtq.auto_quantize(
+            model,
+            constraints={"effective_bits": 8.0},
+            quantization_formats=formats,
+            data_loader=[model.get_input()],
+            forward_step=lambda model, batch: model(batch),
+            loss_func=lambda output, data: output.sum(),
+            num_calib_steps=1,
+            num_score_steps=1,
+            checkpoint=checkpoint_path,
+        )
+
+    checkpoint_path = str(tmp_path / "autoquant_checkpoint.pth")
+    run(TransformerBlock(), [mtq.INT8_DEFAULT_CFG, mtq.FP8_DEFAULT_CFG], checkpoint_path)
+
+    model = TransformerBlock()
+    with pytest.raises(ValueError, match="quantization_formats do not match"):
+        run(model, [mtq.INT4_BLOCKWISE_WEIGHT_ONLY_CFG, mtq.FP8_DEFAULT_CFG], checkpoint_path)
+    assert not is_quantized(model)
+
+    # The same model can be searched again from a fresh checkpoint path.
+    fresh_path = str(tmp_path / "fresh_checkpoint.pth")
+    run(model, [mtq.INT4_BLOCKWISE_WEIGHT_ONLY_CFG, mtq.FP8_DEFAULT_CFG], fresh_path)
+    assert is_quantized(model)
 
 
 def test_auto_quantize_calibration_only_checkpoint_validates_module_search_spaces(
