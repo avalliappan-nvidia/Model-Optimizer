@@ -586,6 +586,11 @@ def mono_quantize(
         warnings.warn("Skipping quantization: model is already quantized.")
 
 
+def _format_shard(args: argparse.Namespace) -> tuple[int, int] | None:
+    """The --auto_quantize_format_shard; off unless given, for args built without it."""
+    return getattr(args, "auto_quantize_format_shard", None)
+
+
 def _merge_shards(args: argparse.Namespace) -> list[str] | None:
     """The --auto_quantize_merge_shards checkpoints; off unless given, for args built without it."""
     merge_shards = getattr(args, "auto_quantize_merge_shards", None)
@@ -611,8 +616,7 @@ def _run_auto_quantize_recipe(
     followup_kv = recipe.kv_auto_quantize
     primary_is_kv = primary.constraints.cost_model == "kv_cache"
     fixed_quantize_config = recipe.quantize
-    # Off unless given, for args built without it.
-    format_shard = getattr(args, "auto_quantize_format_shard", None)
+    format_shard = _format_shard(args)
     finalized_quant_cfg = auto_quantize_finalize_config(
         recipe,
         checkpoint=args.auto_quantize_checkpoint,
@@ -1034,7 +1038,7 @@ def quantize_main(
     if isinstance(recipe, ModelOptAutoQuantizeRecipe) and auto_quantize_finalizes(
         recipe,
         checkpoint=args.auto_quantize_checkpoint,
-        format_shard=args.auto_quantize_format_shard,
+        format_shard=_format_shard(args),
         merge_shards=_merge_shards(args),
     ):
         # This run only calibrates the frozen formats with finalize_algorithm, so its batch is
