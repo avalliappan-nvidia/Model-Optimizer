@@ -51,7 +51,7 @@ from modelopt.torch.quantization.config import QuantizerAttributeConfig
 from modelopt.torch.quantization.ggml.common import pinned_packed_weight
 from modelopt.torch.quantization.nn import QuantModuleRegistry, TensorQuantizer
 from modelopt.torch.quantization.plugins.huggingface import register_hf_attentions_on_the_fly
-from modelopt.torch.quantization.repair import IQRepairPolicy
+from modelopt.torch.quantization.repair import IQRepairPolicy, plan_iq_repair
 
 
 @pytest.fixture(autouse=True)
@@ -1038,7 +1038,7 @@ def test_packed_document_batching_preserves_attention_context(family, device):
             if family.startswith("qwen3_5"):
                 module = student.get_submodule(unit.student_path)
                 policy = IQRepairPolicy()
-                fields = policy.prepare(module)
+                fields = policy.prepare_plan(plan_iq_repair([module]), 0)
                 expected_count = int(valid.sum()) * targets(separate).shape[-1]
                 try:
                     gradients = []
