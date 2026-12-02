@@ -265,12 +265,10 @@ def bypass(session):
         "tests/unit/torch/distill/test_bypass.py",
         "tests/unit/torch/models/test_model_specs.py",
         "tests/unit/torch/models/test_specs_vs_transformers.py",
+        "tests/unit/torch/models/test_deepseek_v41_hf.py",
         "tests/gpu/torch/distill/test_bypass.py",
         "tests/gpu/torch/distill/plugins/test_bypass_transformers.py",
-        *(
-            f"tests/unit/torch/models/test_{name}_hf.py"
-            for name in ("deepseek_v41", "kimi_k31", "step5", "mimo_v2")
-        ),
+        "tests/gpu/torch/distill/plugins/test_bypass_families.py",
         *glob.glob("tests/gpu/torch/distill/*bypass*.py"),
         *glob.glob("tests/gpu/torch/distill/plugins/*bypass*.py"),
         "tests/gpu/torch/models/test_deepseek_v41_placement.py",
