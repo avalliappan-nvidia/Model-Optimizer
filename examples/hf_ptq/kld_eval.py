@@ -13,13 +13,17 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Conditional top-k KL between the original and the quantized model, for ``hf_ptq.py --kld_eval``.
+"""Prompts, options and score of the conditional top-k KL evaluation.
 
-``collect_reference`` runs on the original model before calibration and keeps, in host memory,
-its greedy continuations and its top-k log-probabilities at evenly spaced positions.
-``score`` runs on the quantized model and returns KL(original || quantized) in nats with both
-distributions renormalized over those top-k tokens, averaged within each prompt and then across
-prompts. Probability the quantized model moves outside the top-k set does not count.
+The conditional top-k KL compares a quantized model with the model it was quantized from, on that
+model's greedy continuations of chat prompts: at evenly spaced positions, KL(original || quantized)
+in nats with both distributions renormalized over the original model's top-k tokens, averaged
+within each prompt and then across prompts. Probability the quantized model moves outside the
+top-k set does not count. ``kld_eval_vllm.py`` computes it with both models run in vLLM.
+
+For ``hf_ptq.py --kld_eval``, ``collect_reference`` runs on the original model before calibration
+and keeps, in host memory, its greedy continuations and its top-k log-probabilities at the scored
+positions; ``score`` runs on the quantized model before export.
 """
 
 import inspect
@@ -40,13 +44,55 @@ class _Sample:
     log_p: torch.Tensor  # float32 (positions, top_k): their log-probabilities, renormalized
 
 
-def load_prompts(model, tokenizer, dataset, num_examples, max_new_tokens):
+def add_options(group):
+    """Add the ``--kld_*`` options of the evaluation."""
+    group.add_argument(
+        "--kld_dataset",
+        default="nvidia/balanced-benchmark-prompts-short-1000",
+        help="Hugging Face dataset whose `test` split has a `messages` column.",
+    )
+    group.add_argument(
+        "--kld_num_examples", type=int, default=300, help="Prompts, from the start of the split."
+    )
+    group.add_argument(
+        "--kld_max_new_tokens", type=int, default=1024, help="Most tokens generated per prompt."
+    )
+    group.add_argument("--kld_generation_batch_size", type=int, default=64)
+    group.add_argument(
+        "--kld_top_k",
+        type=int,
+        default=2048,
+        help="Tokens of the original model's distribution compared at each position.",
+    )
+    group.add_argument(
+        "--kld_score_tokens",
+        type=int,
+        default=512,
+        help="Evenly spaced positions scored per continuation; 0 scores every position.",
+    )
+    group.add_argument("--kld_seed", type=int, default=0)
+
+
+def check_options(args, parser):
+    """Reject ``--kld_*`` values that cannot be scored."""
+    sizes = ("kld_num_examples", "kld_max_new_tokens", "kld_generation_batch_size", "kld_top_k")
+    for name in sizes:
+        if getattr(args, name) < 1:
+            parser.error(f"--{name} must be positive.")
+    if args.kld_score_tokens < 0:
+        parser.error("--kld_score_tokens must be non-negative.")
+
+
+def max_context(config):
+    """The most positions a model with this Hugging Face config attends over, if it says."""
+    return getattr(getattr(config, "text_config", config), "max_position_embeddings", None)
+
+
+def load_prompts(tokenizer, dataset, num_examples, max_new_tokens, context_limit=None):
     """Chat-template the ``messages`` of the first ``num_examples`` rows of the ``test`` split."""
-    # Deferred: hf_ptq imports this module on every run, and only --kld_eval needs `datasets`.
+    # Deferred, so that importing this module does not need `datasets`.
     from datasets import load_dataset
 
-    text_config = getattr(model.config, "text_config", model.config)
-    context_limit = getattr(text_config, "max_position_embeddings", None)
     rows = load_dataset(dataset, split="test")
     if num_examples > len(rows):
         raise ValueError(f"--kld_num_examples {num_examples} exceeds the {len(rows)} rows.")
@@ -69,6 +115,23 @@ def spaced_positions(length, count):
     """``count`` evenly spaced indices into ``range(length)``, both ends included."""
     take = min(length, count) if count else length
     return [0] if take == 1 else [i * (length - 1) // (take - 1) for i in range(take)]
+
+
+def conditional_kl(log_p, q):
+    """Mean KL(p || q) over positions, with ``q`` renormalized over the same top-k tokens as p.
+
+    ``log_p`` holds the original model's renormalized top-k log-probabilities and ``q`` the
+    other model's logits or log-probabilities for those tokens, both of shape (positions, top_k).
+    """
+    log_q = F.log_softmax(q.float(), dim=-1)
+    return F.kl_div(log_q, log_p, log_target=True, reduction="sum") / log_p.shape[0]
+
+
+def check_finite(kl):
+    """Return ``kl``, refusing a non-finite score."""
+    if not math.isfinite(kl):
+        raise ValueError("Non-finite KL: the quantized model produced non-finite logits.")
+    return kl
 
 
 # no_grad, not inference_mode: buffers a forward caches (e.g. rotary tables) must stay usable by
@@ -135,16 +198,11 @@ def score(model, reference):
         logits = _logits(model, sample.prompt, sample.continuation, sample.positions)
         ids = sample.ids.to(logits.device, torch.long)
         # Gather before upcasting: a float32 copy of the full-vocabulary rows is not needed.
-        log_q = F.log_softmax(logits.gather(-1, ids).float(), dim=-1)
-        log_p = sample.log_p.to(logits.device)
-        kl = F.kl_div(log_q, log_p, log_target=True, reduction="sum") / len(sample.positions)
+        kl = conditional_kl(sample.log_p.to(logits.device), logits.gather(-1, ids))
         # Accumulate on the logits' device; one host sync at the end, not one per prompt.
         total = total.to(kl.device) + kl
         del logits
-    result = (total / len(reference)).item()
-    if not math.isfinite(result):
-        raise ValueError("Non-finite KL: the quantized model produced non-finite logits.")
-    return result
+    return check_finite((total / len(reference)).item())
 
 
 def _generate(model, prompts, generation, pad_token_id):

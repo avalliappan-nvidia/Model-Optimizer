@@ -102,7 +102,7 @@ from modelopt.torch.speculative.eagle.utils import (
     EagleOfflineDataCollator,
     OfflineSupervisedDataset,
 )
-from modelopt.torch.utils import print_rank_0
+from modelopt.torch.utils import clear_cuda_cache, print_rank_0
 from modelopt.torch.utils.dataset_utils import (
     create_forward_loop,
     get_dataset_dataloader,
@@ -955,7 +955,7 @@ def post_quantize(
             print("Continuing with generation...")
 
     # Run some samples
-    torch.cuda.empty_cache()
+    clear_cuda_cache()
     generated_ids_after_ptq = None
     post_ptq_unsupported = get_ptq_spec(model_type).post_ptq_generation_unsupported
     if generated_ids_before_ptq is None:
@@ -1220,7 +1220,11 @@ def quantize_main(
     if args.kld_eval:
         assert tokenizer is not None  # refused above; narrows the type
         prompts = kld_eval.load_prompts(
-            full_model, tokenizer, args.kld_dataset, args.kld_num_examples, args.kld_max_new_tokens
+            tokenizer,
+            args.kld_dataset,
+            args.kld_num_examples,
+            args.kld_max_new_tokens,
+            kld_eval.max_context(full_model.config),
         )
         kld_reference = kld_eval.collect_reference(
             full_model,
@@ -1649,31 +1653,7 @@ def parse_args() -> argparse.Namespace:
         "artifact, though Hugging Face may cache the dataset.",
     )
     kld.add_argument("--kld_eval", action="store_true", help="Run the KLD evaluation.")
-    kld.add_argument(
-        "--kld_dataset",
-        default="nvidia/balanced-benchmark-prompts-short-1000",
-        help="Hugging Face dataset whose `test` split has a `messages` column.",
-    )
-    kld.add_argument(
-        "--kld_num_examples", type=int, default=300, help="Prompts, from the start of the split."
-    )
-    kld.add_argument(
-        "--kld_max_new_tokens", type=int, default=1024, help="Most tokens generated per prompt."
-    )
-    kld.add_argument("--kld_generation_batch_size", type=int, default=64)
-    kld.add_argument(
-        "--kld_top_k",
-        type=int,
-        default=2048,
-        help="Tokens of the original model's distribution compared at each position.",
-    )
-    kld.add_argument(
-        "--kld_score_tokens",
-        type=int,
-        default=512,
-        help="Evenly spaced positions scored per continuation; 0 scores every position.",
-    )
-    kld.add_argument("--kld_seed", type=int, default=0)
+    kld_eval.add_options(kld)
 
     add_mlflow_args(parser, HF_PTQ)
 
@@ -1755,12 +1735,7 @@ def _check_kld_args(args: argparse.Namespace, parser: argparse.ArgumentParser) -
         if changed:
             parser.error(f"{', '.join(changed)} only apply with --kld_eval.")
         return
-    sizes = ("kld_num_examples", "kld_max_new_tokens", "kld_generation_batch_size", "kld_top_k")
-    for name in sizes:
-        if getattr(args, name) < 1:
-            parser.error(f"--{name} must be positive.")
-    if args.kld_score_tokens < 0:
-        parser.error("--kld_score_tokens must be non-negative.")
+    kld_eval.check_options(args, parser)
     # The reference stays in this process's memory and is scored by the same process.
     refusals = {
         # As distributed_run decides: Slurm sets RANK=0 and WORLD_SIZE=1 for one process too.
