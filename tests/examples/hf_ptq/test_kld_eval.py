@@ -63,12 +63,17 @@ def test_reference_is_one_greedy_continuation_per_prompt_whatever_the_generation
     options |= {"top_k": 16, "score_tokens": 4, "seed": 7}
     greedy = kld_eval.collect_reference(model, PROMPTS, **options)
 
-    model.generation_config.num_beams = 2
-    model.generation_config.num_return_sequences = 2
-    model.generation_config.return_dict_in_generate = True
+    shipped = model.generation_config
+    shipped.num_beams = 2
+    shipped.num_return_sequences = 2
+    shipped.return_dict_in_generate = True
+    # Logits processors change which token is greedy; banning every greedy token forces a change.
+    shipped.suppress_tokens = sorted({t for s in greedy for t in s.continuation})
+    shipped.repetition_penalty = 100.0
     reference = kld_eval.collect_reference(model, PROMPTS, **options)
 
     assert [s.continuation for s in reference] == [s.continuation for s in greedy]
+    assert model.generation_config is shipped
 
 
 def test_conditional_top_k_kl_ignores_probability_moved_outside_the_top_k():

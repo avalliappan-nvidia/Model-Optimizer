@@ -22,13 +22,13 @@ distributions renormalized over those top-k tokens, averaged within each prompt 
 prompts. Probability the quantized model moves outside the top-k set does not count.
 """
 
-import copy
 import inspect
 import math
 from dataclasses import dataclass
 
 import torch
 import torch.nn.functional as F
+from transformers import GenerationConfig
 
 
 @dataclass
@@ -89,18 +89,16 @@ def collect_reference(
     model.eval()
     eos = model.generation_config.eos_token_id
     eos_ids = set(eos if isinstance(eos, list) else [] if eos is None else [eos])
-    generation = copy.deepcopy(model.generation_config)
-    # One greedy continuation per prompt, whatever beam or sample settings the model ships with.
-    generation.update(
+    # One plain greedy continuation per prompt, whatever the model's generation config sets: no
+    # beams, sampling or logits processors such as repetition_penalty. Only EOS carries over.
+    generation = GenerationConfig(
         do_sample=False,
         num_beams=1,
         num_return_sequences=1,
         return_dict_in_generate=False,
         max_new_tokens=max_new_tokens,
+        eos_token_id=eos,
         pad_token_id=pad_token_id,
-        temperature=None,
-        top_p=None,
-        top_k=None,
     )
     reference = []
     devices = list(range(torch.cuda.device_count()))
@@ -158,9 +156,16 @@ def _generate(model, prompts, generation, pad_token_id):
     for row, prompt in enumerate(prompts):
         input_ids[row, width - len(prompt) :] = torch.tensor(prompt, device=device)
         attention_mask[row, width - len(prompt) :] = 1
-    sequences = model.generate(
-        input_ids=input_ids, attention_mask=attention_mask, generation_config=generation
-    )
+    # generate() fills every option left unset in `generation` from model.generation_config, so
+    # swap that out for the call; otherwise the shipped logits processors would still apply.
+    shipped = model.generation_config
+    model.generation_config = generation
+    try:
+        sequences = model.generate(
+            input_ids=input_ids, attention_mask=attention_mask, generation_config=generation
+        )
+    finally:
+        model.generation_config = shipped
     # The caller pairs rows with prompts by position, so anything else would mispair silently.
     if not isinstance(sequences, torch.Tensor) or sequences.shape[0] != len(prompts):
         raise RuntimeError(
