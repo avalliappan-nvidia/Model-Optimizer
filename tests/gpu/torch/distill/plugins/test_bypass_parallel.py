@@ -3102,7 +3102,7 @@ def _context_worker(rank, size, fallback, output_dir=None, source=None):
         validity_records.append(result.valid_mask.detach().clone())
         return result
 
-    def observed_step(optimizer, closure=None):
+    def observed_step(optimizer):
         gradients.append(
             [
                 p.grad.detach().float().cpu()
@@ -3110,7 +3110,7 @@ def _context_worker(rank, size, fallback, output_dir=None, source=None):
                 for p in group["params"]
             ]
         )
-        return original_step(optimizer, closure)
+        return original_step(optimizer)
 
     Lion.step = observed_step
     try:
