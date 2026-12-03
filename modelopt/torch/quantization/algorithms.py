@@ -79,7 +79,12 @@ from .ggml import GGML_FORMAT_REGISTRY
 from .ggml.common import PIN_OVERRIDES_WEIGHT, drop_search_scales
 from .nn import QuantLinearConvBase, QuantModule, SequentialQuantizer, TensorQuantizer
 from .utils import is_quantized_linear
-from .utils.core_utils import _fsdp2_sharded_alone, _group_ranks, _storage_byte_span
+from .utils.core_utils import (
+    _fsdp2_sharded_alone,
+    _group_ranks,
+    _storage_byte_span,
+    _storage_overlap,
+)
 
 
 def _is_hf_quant_fused_experts_module(module: nn.Module) -> bool:
@@ -276,11 +281,8 @@ def _check_restorable(model: nn.Module, params: dict) -> None:
     shares.
     """
     uses = defaultdict(int)
-    spans = defaultdict(list)  # storage -> (parameter, first byte, end byte) of each parameter
     for _, param in model.named_parameters(remove_duplicate=False):
         uses[param] += 1
-        if uses[param] == 1 and (span := _storage_span(param)) is not None:
-            spans[span[0]].append((param, *span[1:]))
     for param, name in params.items():
         if param.is_meta or isinstance(param, DTensor):
             raise NotImplementedError(
@@ -295,14 +297,14 @@ def _check_restorable(model: nn.Module, params: dict) -> None:
                 f"16-bit or wider float; {name}'s are {param.dtype}. Dequantize the model "
                 "first, or search it with a calibration that leaves weights unchanged."
             )
-        span = _storage_span(param)
-        if uses[param] > 1 or (
-            span is not None
-            and any(
-                other is not param and first < span[2] and span[1] < end
-                for other, first, end in spans[span[0]]
-            )
-        ):
+    # device -> (first byte, end byte, selected, parameter) of each parameter's absolute storage
+    spans = defaultdict(list)
+    for param in uses:
+        if (span := _storage_span(param)) is not None:
+            spans[span[0]].append((*span[1:], param in params, param))
+    overlap = _storage_overlap(spans)
+    for param, name in params.items():
+        if uses[param] > 1 or (overlap is not None and overlap[3] is param):
             raise NotImplementedError(
                 f"{name}'s weight shares its storage with another parameter (tied weights, or "
                 "a view of them), which a weight-rewriting AutoQuantize candidate would change "
