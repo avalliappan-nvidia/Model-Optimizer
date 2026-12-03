@@ -58,6 +58,7 @@ Changelog
 
 - A distributed ``mtq.auto_quantize`` weight search now resumes only when every rank holds its own file from the same run, world size, distribution plan, parallel groups and DTensor weight placements. Pipeline-parallel searches, tensor- or expert-parallel runs given a file written before this release, and one process given a file that several ranks wrote with this release no longer resume: start over with a new checkpoint path, or re-solve the saved scores with ``mtq.get_auto_quantize_config(search_state, constraints)``.
 - On a model ``load_pretrained`` distributes over several ranks, replicated or FSDP2-sharded, ``mtq.auto_quantize``'s weight search now refuses a format whose activation quantizers use a static bias, and so the checkpoints of such searches; use a dynamic bias, or search in a single process.
+- A KV-cache AutoQuantize checkpoint written before this release, after a stage whose quantizers set per-token or per-channel scales by block sizes, such as ``FP8_PER_CHANNEL_PER_TOKEN_CFG``, no longer resumes; rerun that search with a new checkpoint path.
 
 **Deprecations**
 
@@ -78,6 +79,7 @@ Changelog
 - AutoQuantize now counts the ``up_proj`` of non-gated fused MoE experts in its cost, which counted only half of each such expert and so exceeded ``effective_bits``. A search resumed from an older checkpoint solves with recomputed costs; re-solving such a checkpoint without the model with ``get_auto_quantize_config`` warns that its costs may be stale.
 - On a tensor-parallel model from transformers 5.16, AutoQuantize now counts a sharded linear's DTensor weight once in its cost rather than once per tensor-parallel rank; such a model's earlier checkpoint is refused rather than resumed (see Backward Breaking Changes). An FSDP2 search that selects a SmoothQuant format now folds its scales into the sharded weights instead of failing at its end.
 - A KV-cache AutoQuantize search after a weight search no longer fails when a selected weight format pads its blocks, i.e. its block size does not divide a weight's width.
+- A distributed KV-cache AutoQuantize search no longer refuses a valid run in which a quantizer of the stage before it, with per-token or per-channel scales set by block sizes such as ``FP8_PER_CHANNEL_PER_TOKEN_CFG``'s inputs, saw no tokens on one rank, e.g. on experts that routing sent none.
 
 *ONNX*
 
