@@ -2,7 +2,7 @@
 <html lang="en" data-accent-color="green" data-content_root="../../">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>models - Model Optimizer 0.0.1.dev1+g3527452f6</title><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="nas" href="modelopt.torch.nas.html" /><link rel="prev" title="gemm" href="modelopt.torch.kernels.sparsity.gemm.html" /><script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>models - Model Optimizer 0.0.1.dev1+g24d493d5f</title><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="nas" href="modelopt.torch.nas.html" /><link rel="prev" title="gemm" href="modelopt.torch.kernels.sparsity.gemm.html" /><script>
     function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
     setColorMode(localStorage._theme||"auto");
   </script><link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e1a1ceaf" />
@@ -104,6 +104,13 @@ data-aria-dark="Switch to auto color mode">
 </ul>
 </li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/quantization_aware_training_and_distillation.html">Quantization-Aware Training and Distillation</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/evaluation/index.html">Evaluation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../announcements/evaluating_models_efficiently_during_optimization_experiments/index.html">Evaluating Models Efficiently During Optimization Experiments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../announcements/evaluating_models_efficiently_during_optimization_experiments/reproducibility/index.html">Reproducibility notes</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/2_save_load.html">Saving &amp; Restoring</a></li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/3_pruning.html">Pruning</a></li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/4_distillation.html">Distillation</a></li>
@@ -341,8 +348,10 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.dflash.html">dflash</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.eagle.html">eagle</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.external.html">external</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.losses.html">losses</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.medusa.html">medusa</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.mode.html">mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.mtp.html">mtp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.plugins.html">plugins</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.speculative_decoding.html">speculative_decoding</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.utils.html">utils</a></li>
@@ -464,6 +473,7 @@ data-aria-dark="Switch to auto color mode">
 <li><a class="reference internal" href="#modelopt.torch.models.get_spec"><code class="docutils literal notranslate"><span class="pre">get_spec()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.models.get_specs"><code class="docutils literal notranslate"><span class="pre">get_specs()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.models.hf_model_type"><code class="docutils literal notranslate"><span class="pre">hf_model_type()</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.models.import_model_modules"><code class="docutils literal notranslate"><span class="pre">import_model_modules()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.models.is_moe"><code class="docutils literal notranslate"><span class="pre">is_moe()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.models.list_all_possible"><code class="docutils literal notranslate"><span class="pre">list_all_possible()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.models.match_class_names"><code class="docutils literal notranslate"><span class="pre">match_class_names()</span></code></a></li>
@@ -521,8 +531,9 @@ Consumers resolve a spec via the registry lookups (<code class="docutils literal
 and read its sections.</p>
 <p>The per-model file is named for what it holds, not for who reads it: a model’s spec is
 general model data, and export is only its first consumer.</p>
-<p>A package may also hold <code class="docutils literal notranslate"><span class="pre">modeling_ptq.py</span></code>, the model-specific PTQ wrappers. It is not imported
-here; the HF quantization plugin imports it (see <code class="docutils literal notranslate"><span class="pre">README.md</span></code>).</p>
+<p>A package may also hold <code class="docutils literal notranslate"><span class="pre">modeling_ptq.py</span></code> and <code class="docutils literal notranslate"><span class="pre">modeling_ptq_vllm.py</span></code>, the model-specific PTQ
+wrappers for transformers and vLLM. They are not imported here; the HF and vLLM quantization
+plugins import them with <code class="docutils literal notranslate"><span class="pre">import_model_modules</span></code> (see <code class="docutils literal notranslate"><span class="pre">README.md</span></code>).</p>
 <p class="rubric">Classes</p>
 <div class="table-wrapper autosummary longtable docutils container">
 <table class="autosummary longtable docutils align-default">
@@ -564,22 +575,25 @@ here; the HF quantization plugin imports it (see <code class="docutils literal n
 <tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.models.hf_model_type" title="modelopt.torch.models.hf_model_type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">hf_model_type</span></code></a></p></td>
 <td><p>Return the root HF model type (<code class="docutils literal notranslate"><span class="pre">model.config.model_type</span></code>), or <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.models.is_moe" title="modelopt.torch.models.is_moe"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_moe</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.models.import_model_modules" title="modelopt.torch.models.import_model_modules"><code class="xref py py-obj docutils literal notranslate"><span class="pre">import_model_modules</span></code></a></p></td>
+<td><p>Import <code class="docutils literal notranslate"><span class="pre">&lt;model_type&gt;/&lt;module_name&gt;.py</span></code> from every model package that has one.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.models.is_moe" title="modelopt.torch.models.is_moe"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_moe</span></code></a></p></td>
 <td><p>Return whether <code class="docutils literal notranslate"><span class="pre">module</span></code> is an MoE block.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.models.list_all_possible" title="modelopt.torch.models.list_all_possible"><code class="xref py py-obj docutils literal notranslate"><span class="pre">list_all_possible</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.models.list_all_possible" title="modelopt.torch.models.list_all_possible"><code class="xref py py-obj docutils literal notranslate"><span class="pre">list_all_possible</span></code></a></p></td>
 <td><p>List a spec attribute's values across all registered specs, deduplicated in order.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.models.match_class_names" title="modelopt.torch.models.match_class_names"><code class="xref py py-obj docutils literal notranslate"><span class="pre">match_class_names</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.models.match_class_names" title="modelopt.torch.models.match_class_names"><code class="xref py py-obj docutils literal notranslate"><span class="pre">match_class_names</span></code></a></p></td>
 <td><p>Return True if any of <code class="docutils literal notranslate"><span class="pre">names</span></code> equals a class name in <code class="docutils literal notranslate"><span class="pre">module</span></code>'s MRO.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.models.match_moe_block" title="modelopt.torch.models.match_moe_block"><code class="xref py py-obj docutils literal notranslate"><span class="pre">match_moe_block</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.models.match_moe_block" title="modelopt.torch.models.match_moe_block"><code class="xref py py-obj docutils literal notranslate"><span class="pre">match_moe_block</span></code></a></p></td>
 <td><p>Return the MoE layout for <code class="docutils literal notranslate"><span class="pre">module</span></code>, resolved by model type.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.models.match_moe_model" title="modelopt.torch.models.match_moe_model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">match_moe_model</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.models.match_moe_model" title="modelopt.torch.models.match_moe_model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">match_moe_model</span></code></a></p></td>
 <td><p>Return the spec whose MoE section matches <code class="docutils literal notranslate"><span class="pre">module</span></code>, or None.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.models.register" title="modelopt.torch.models.register"><code class="xref py py-obj docutils literal notranslate"><span class="pre">register</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.models.register" title="modelopt.torch.models.register"><code class="xref py py-obj docutils literal notranslate"><span class="pre">register</span></code></a></p></td>
 <td><p>Register a model spec and return it.</p></td>
 </tr>
 </tbody>
@@ -641,7 +655,7 @@ mask them.</p>
 <dd><p>The checkpoint formats (a <code class="docutils literal notranslate"><span class="pre">quantization_config</span></code>’s <code class="docutils literal notranslate"><span class="pre">quant_method</span></code>) whose experts
 <code class="docutils literal notranslate"><span class="pre">prepare</span></code> has decompress as they load, which the expert-parallel load then takes beside
 unquantized checkpoints. The plan decision runs before <code class="docutils literal notranslate"><span class="pre">prepare</span></code>, and reads this to count such
-a checkpoint one the expert-parallel load takes.</p>
+a checkpoint as one the expert-parallel load takes.</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -1185,6 +1199,27 @@ is the key for <code class="docutils literal notranslate"><span class="pre">get_
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><em>str</em> | <em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="modelopt.torch.models.import_model_modules">
+<span class="sig-name descname"><span class="pre">import_model_modules</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">module_name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.models.import_model_modules" title="Link to this definition">#</a></dt>
+<dd><p>Import <code class="docutils literal notranslate"><span class="pre">&lt;model_type&gt;/&lt;module_name&gt;.py</span></code> from every model package that has one.</p>
+<p>The quantization plugins load the model-specific PTQ wrappers this way (<code class="docutils literal notranslate"><span class="pre">modeling_ptq</span></code> for
+transformers, <code class="docutils literal notranslate"><span class="pre">modeling_ptq_vllm</span></code> for vLLM), so they name no model: such a module registers
+its wrappers on import, and adding one needs no list entry. Packages are visited in name
+order, so the registration order is the same on every run, and each import is guarded on its
+own, so a module that fails to import leaves the others registered. Packages and modules are
+found through the import system rather than as files on disk, so a zipped or bytecode-only
+install finds them too.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>module_name</strong> (<em>str</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>None</em></p>
 </dd>
 </dl>
 </dd></dl>

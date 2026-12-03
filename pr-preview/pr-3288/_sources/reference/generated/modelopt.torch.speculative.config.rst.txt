@@ -34,6 +34,7 @@ config
       DFlashConfig
       EagleConfig
       ExternalDraftConfig
+      MTPConfig
       MedusaConfig
    
    

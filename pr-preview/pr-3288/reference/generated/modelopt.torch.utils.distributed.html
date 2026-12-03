@@ -2,7 +2,7 @@
 <html lang="en" data-accent-color="green" data-content_root="../../">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>distributed - Model Optimizer 0.0.1.dev1+g3527452f6</title><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="fsdp2_utils" href="modelopt.torch.utils.fsdp2_utils.html" /><link rel="prev" title="dataset_utils" href="modelopt.torch.utils.dataset_utils.html" /><script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>distributed - Model Optimizer 0.0.1.dev1+g24d493d5f</title><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="fsdp2_utils" href="modelopt.torch.utils.fsdp2_utils.html" /><link rel="prev" title="dataset_utils" href="modelopt.torch.utils.dataset_utils.html" /><script>
     function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
     setColorMode(localStorage._theme||"auto");
   </script><link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e1a1ceaf" />
@@ -104,6 +104,13 @@ data-aria-dark="Switch to auto color mode">
 </ul>
 </li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/quantization_aware_training_and_distillation.html">Quantization-Aware Training and Distillation</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/evaluation/index.html">Evaluation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../announcements/evaluating_models_efficiently_during_optimization_experiments/index.html">Evaluating Models Efficiently During Optimization Experiments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../announcements/evaluating_models_efficiently_during_optimization_experiments/reproducibility/index.html">Reproducibility notes</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/2_save_load.html">Saving &amp; Restoring</a></li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/3_pruning.html">Pruning</a></li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/4_distillation.html">Distillation</a></li>
@@ -341,8 +348,10 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.dflash.html">dflash</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.eagle.html">eagle</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.external.html">external</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.losses.html">losses</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.medusa.html">medusa</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.mode.html">mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.mtp.html">mtp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.plugins.html">plugins</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.speculative_decoding.html">speculative_decoding</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.utils.html">utils</a></li>
@@ -439,6 +448,7 @@ data-aria-dark="Switch to auto color mode">
 <li><a class="reference internal" href="#modelopt.torch.utils.distributed.distributed_run"><code class="docutils literal notranslate"><span class="pre">distributed_run()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.utils.distributed.distribution_plan"><code class="docutils literal notranslate"><span class="pre">distribution_plan()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.utils.distributed.expert_parallel_state"><code class="docutils literal notranslate"><span class="pre">expert_parallel_state()</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.utils.distributed.fail_together"><code class="docutils literal notranslate"><span class="pre">fail_together()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.utils.distributed.fsdp2_wrap"><code class="docutils literal notranslate"><span class="pre">fsdp2_wrap()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.utils.distributed.gather_bytes"><code class="docutils literal notranslate"><span class="pre">gather_bytes()</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.utils.distributed.gather_state_dicts"><code class="docutils literal notranslate"><span class="pre">gather_state_dicts()</span></code></a></li>
@@ -546,49 +556,52 @@ data-aria-dark="Switch to auto color mode">
 <tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.utils.distributed.expert_parallel_state" title="modelopt.torch.utils.distributed.expert_parallel_state"><code class="xref py py-obj docutils literal notranslate"><span class="pre">expert_parallel_state</span></code></a></p></td>
 <td><p>Return the <code class="docutils literal notranslate"><span class="pre">ParallelState</span></code> of the model's routed experts, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if none has one.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.utils.distributed.fsdp2_wrap" title="modelopt.torch.utils.distributed.fsdp2_wrap"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fsdp2_wrap</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.utils.distributed.fail_together" title="modelopt.torch.utils.distributed.fail_together"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fail_together</span></code></a></p></td>
+<td><p>Run the block on every rank, and raise on every rank as it ends if it raised on any.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.utils.distributed.fsdp2_wrap" title="modelopt.torch.utils.distributed.fsdp2_wrap"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fsdp2_wrap</span></code></a></p></td>
 <td><p>Forward to <a class="reference internal" href="modelopt.torch.utils.fsdp2_utils.html#modelopt.torch.utils.fsdp2_utils.fsdp2_wrap" title="modelopt.torch.utils.fsdp2_utils.fsdp2_wrap"><code class="xref py py-func docutils literal notranslate"><span class="pre">fsdp2_wrap()</span></code></a>, where it moved.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.utils.distributed.gather_bytes" title="modelopt.torch.utils.distributed.gather_bytes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">gather_bytes</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.utils.distributed.gather_bytes" title="modelopt.torch.utils.distributed.gather_bytes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">gather_bytes</span></code></a></p></td>
 <td><p>Gathers byte strings to global rank <code class="docutils literal notranslate"><span class="pre">dst</span></code> only, without unpickling anything on the way.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.utils.distributed.gather_state_dicts" title="modelopt.torch.utils.distributed.gather_state_dicts"><code class="xref py py-obj docutils literal notranslate"><span class="pre">gather_state_dicts</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.utils.distributed.gather_state_dicts" title="modelopt.torch.utils.distributed.gather_state_dicts"><code class="xref py py-obj docutils literal notranslate"><span class="pre">gather_state_dicts</span></code></a></p></td>
 <td><p>Gathers <code class="docutils literal notranslate"><span class="pre">state</span></code> from every rank of <code class="docutils literal notranslate"><span class="pre">group</span></code> to global rank <code class="docutils literal notranslate"><span class="pre">dst</span></code>, loaded with <code class="docutils literal notranslate"><span class="pre">weights_only</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.utils.distributed.is_available" title="modelopt.torch.utils.distributed.is_available"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_available</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.utils.distributed.is_available" title="modelopt.torch.utils.distributed.is_available"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_available</span></code></a></p></td>
 <td><p>Returns whether the distributed package is available.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.utils.distributed.is_distributed_launch" title="modelopt.torch.utils.distributed.is_distributed_launch"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_distributed_launch</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.utils.distributed.is_distributed_launch" title="modelopt.torch.utils.distributed.is_distributed_launch"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_distributed_launch</span></code></a></p></td>
 <td><p>True if launched distributed (WORLD_SIZE&gt;1), readable BEFORE the process group is set up.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.utils.distributed.is_distributed_run" title="modelopt.torch.utils.distributed.is_distributed_run"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_distributed_run</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.utils.distributed.is_distributed_run" title="modelopt.torch.utils.distributed.is_distributed_run"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_distributed_run</span></code></a></p></td>
 <td><p>True if a real multi-rank job is running: the process group is initialized and world size &gt; 1.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.utils.distributed.is_fsdp2_model" title="modelopt.torch.utils.distributed.is_fsdp2_model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_fsdp2_model</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.utils.distributed.is_fsdp2_model" title="modelopt.torch.utils.distributed.is_fsdp2_model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_fsdp2_model</span></code></a></p></td>
 <td><p>Return True if any submodule of <code class="docutils literal notranslate"><span class="pre">model</span></code> has been wrapped with FSDP2 <code class="docutils literal notranslate"><span class="pre">fully_shard</span></code>.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.utils.distributed.is_initialized" title="modelopt.torch.utils.distributed.is_initialized"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_initialized</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.utils.distributed.is_initialized" title="modelopt.torch.utils.distributed.is_initialized"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_initialized</span></code></a></p></td>
 <td><p>Returns whether the distributed package is initialized.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.utils.distributed.is_master" title="modelopt.torch.utils.distributed.is_master"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_master</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.utils.distributed.is_master" title="modelopt.torch.utils.distributed.is_master"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_master</span></code></a></p></td>
 <td><p>Returns whether the current process is the master process.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.utils.distributed.rank" title="modelopt.torch.utils.distributed.rank"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rank</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.utils.distributed.rank" title="modelopt.torch.utils.distributed.rank"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rank</span></code></a></p></td>
 <td><p>Returns the rank of the current process.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.utils.distributed.recorded_distribution_plan" title="modelopt.torch.utils.distributed.recorded_distribution_plan"><code class="xref py py-obj docutils literal notranslate"><span class="pre">recorded_distribution_plan</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.utils.distributed.recorded_distribution_plan" title="modelopt.torch.utils.distributed.recorded_distribution_plan"><code class="xref py py-obj docutils literal notranslate"><span class="pre">recorded_distribution_plan</span></code></a></p></td>
 <td><p>The plan <a class="reference internal" href="#modelopt.torch.utils.distributed.set_distribution_plan" title="modelopt.torch.utils.distributed.set_distribution_plan"><code class="xref py py-func docutils literal notranslate"><span class="pre">set_distribution_plan()</span></code></a> recorded on <code class="docutils literal notranslate"><span class="pre">model</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if none was.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.utils.distributed.reinstall_a2a_forwards" title="modelopt.torch.utils.distributed.reinstall_a2a_forwards"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reinstall_a2a_forwards</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.utils.distributed.reinstall_a2a_forwards" title="modelopt.torch.utils.distributed.reinstall_a2a_forwards"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reinstall_a2a_forwards</span></code></a></p></td>
 <td><p>Re-plant the routed experts' all-to-all forwards that quantizer insertion dropped.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.utils.distributed.set_distribution_plan" title="modelopt.torch.utils.distributed.set_distribution_plan"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_distribution_plan</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.utils.distributed.set_distribution_plan" title="modelopt.torch.utils.distributed.set_distribution_plan"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_distribution_plan</span></code></a></p></td>
 <td><p>Record that <code class="docutils literal notranslate"><span class="pre">model</span></code> is distributed as <code class="docutils literal notranslate"><span class="pre">plan</span></code>, on it and on every submodule it has now.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.utils.distributed.shard_dataloader" title="modelopt.torch.utils.distributed.shard_dataloader"><code class="xref py py-obj docutils literal notranslate"><span class="pre">shard_dataloader</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.utils.distributed.shard_dataloader" title="modelopt.torch.utils.distributed.shard_dataloader"><code class="xref py py-obj docutils literal notranslate"><span class="pre">shard_dataloader</span></code></a></p></td>
 <td><p>Wrap a DataLoader so each rank sees a unique shard, every rank the same number of batches.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.utils.distributed.size" title="modelopt.torch.utils.distributed.size"><code class="xref py py-obj docutils literal notranslate"><span class="pre">size</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.utils.distributed.size" title="modelopt.torch.utils.distributed.size"><code class="xref py py-obj docutils literal notranslate"><span class="pre">size</span></code></a></p></td>
 <td><p>Returns the number of processes.</p></td>
 </tr>
 </tbody>
@@ -987,6 +1000,34 @@ expert-model-parallel group; no other module of a HuggingFace model has one.</p>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="modelopt.torch.utils.distributed.fail_together">
+<span class="sig-name descname"><span class="pre">fail_together</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.utils.distributed.fail_together" title="Link to this definition">#</a></dt>
+<dd><p>Run the block on every rank, and raise on every rank as it ends if it raised on any.</p>
+<p>For a step each rank runs on its own between collectives, such as a check that can refuse on one
+rank alone: that rank leaving would leave the others waiting in the next collective. As the block
+ends, every rank joins one <a class="reference internal" href="#modelopt.torch.utils.distributed.all_reduce" title="modelopt.torch.utils.distributed.all_reduce"><code class="xref py py-func docutils literal notranslate"><span class="pre">all_reduce()</span></code></a> of whether its block raised, which then raises on
+every rank as <a class="reference internal" href="#modelopt.torch.utils.distributed.all_reduce" title="modelopt.torch.utils.distributed.all_reduce"><code class="xref py py-func docutils literal notranslate"><span class="pre">all_reduce()</span></code></a> does. If a block raised an error other than <code class="docutils literal notranslate"><span class="pre">SystemExit</span></code>,
+the rank with that error raises it and the others a RuntimeError naming the first such rank, a
+rank whose block exited included. If every failing block raised <code class="docutils literal notranslate"><span class="pre">SystemExit</span></code>, every rank
+exits, with its own code or the first one’s. A process that dies in the block, rather than
+raising, never joins, and its peers wait in the gather.</p>
+<p>Collective over the default process group: every rank must enter it, with the same <code class="docutils literal notranslate"><span class="pre">label</span></code>,
+in the same order among its collectives. Entered on some ranks only, e.g. by one expert-parallel
+group, its gather waits for the others. The block must start no collective that a rank raising
+before it would skip. Off a multi-rank run (<a class="reference internal" href="#modelopt.torch.utils.distributed.is_distributed_run" title="modelopt.torch.utils.distributed.is_distributed_run"><code class="xref py py-func docutils literal notranslate"><span class="pre">is_distributed_run()</span></code></a>), the block runs as it
+is: in a launch whose process group is not set up, each rank runs alone with no collective to
+wait in, where <a class="reference internal" href="#modelopt.torch.utils.distributed.all_reduce" title="modelopt.torch.utils.distributed.all_reduce"><code class="xref py py-func docutils literal notranslate"><span class="pre">all_reduce()</span></code></a>, whose value would be this rank’s alone, refuses.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>label</strong> (<em>str</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Generator</em>[<em>None</em>, <em>None</em>, <em>None</em>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="modelopt.torch.utils.distributed.fsdp2_wrap">
 <span class="sig-name descname"><span class="pre">fsdp2_wrap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shard_root</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mp_policy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cpu_offload</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.utils.distributed.fsdp2_wrap" title="Link to this definition">#</a></dt>
 <dd><p>Forward to <a class="reference internal" href="modelopt.torch.utils.fsdp2_utils.html#modelopt.torch.utils.fsdp2_utils.fsdp2_wrap" title="modelopt.torch.utils.fsdp2_utils.fsdp2_wrap"><code class="xref py py-func docutils literal notranslate"><span class="pre">fsdp2_wrap()</span></code></a>, where it moved.</p>
@@ -1159,10 +1200,11 @@ without one there is nothing to re-plant. Returns how many forwards it planted a
 <span class="sig-name descname"><span class="pre">set_distribution_plan</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plan</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.utils.distributed.set_distribution_plan" title="Link to this definition">#</a></dt>
 <dd><p>Record that <code class="docutils literal notranslate"><span class="pre">model</span></code> is distributed as <code class="docutils literal notranslate"><span class="pre">plan</span></code>, on it and on every submodule it has now.</p>
 <p>Code handed a submodule, such as a VLM’s language model, then reads the same plan as code handed
-the whole model; a module added afterwards records none. Code that distributes a model records
-its plan here before calibrating or exporting the model. The plan says how the model is placed
-over the run; the <a class="reference internal" href="#modelopt.torch.utils.distributed.ParallelState" title="modelopt.torch.utils.distributed.ParallelState"><code class="xref py py-class docutils literal notranslate"><span class="pre">ParallelState</span></code></a> a quantized module holds names the process groups its
-collectives run on.</p>
+the whole model; a module added afterwards records none, and neither does a submodule without
+parameters or buffers, which distributes nothing and may be shared by other models (see
+<code class="xref py py-func docutils literal notranslate"><span class="pre">_plan_holders()</span></code>). Code that distributes a model records its plan here before calibrating
+or exporting the model. The plan says how the model is placed over the run; the
+<a class="reference internal" href="#modelopt.torch.utils.distributed.ParallelState" title="modelopt.torch.utils.distributed.ParallelState"><code class="xref py py-class docutils literal notranslate"><span class="pre">ParallelState</span></code></a> a quantized module holds names the process groups its collectives run on.</p>
 <p>A model is distributed once, and its plan recorded once: recording a plan on a model that, or
 any of whose submodules, already records one raises, the same plan included, and leaves the
 model as it was. No code reloads or re-distributes a model it loaded.</p>

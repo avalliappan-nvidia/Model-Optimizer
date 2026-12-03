@@ -55,6 +55,7 @@ distributed
       distributed_run
       distribution_plan
       expert_parallel_state
+      fail_together
       fsdp2_wrap
       gather_bytes
       gather_state_dicts

@@ -2,7 +2,7 @@
 <html lang="en" data-accent-color="green" data-content_root="../../">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>config - Model Optimizer 0.0.1.dev1+g3527452f6</title><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="dflash" href="modelopt.torch.speculative.dflash.html" /><link rel="prev" title="speculative" href="modelopt.torch.speculative.html" /><script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>config - Model Optimizer 0.0.1.dev1+g24d493d5f</title><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="dflash" href="modelopt.torch.speculative.dflash.html" /><link rel="prev" title="speculative" href="modelopt.torch.speculative.html" /><script>
     function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
     setColorMode(localStorage._theme||"auto");
   </script><link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e1a1ceaf" />
@@ -104,6 +104,13 @@ data-aria-dark="Switch to auto color mode">
 </ul>
 </li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/quantization_aware_training_and_distillation.html">Quantization-Aware Training and Distillation</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/evaluation/index.html">Evaluation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../announcements/evaluating_models_efficiently_during_optimization_experiments/index.html">Evaluating Models Efficiently During Optimization Experiments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../announcements/evaluating_models_efficiently_during_optimization_experiments/reproducibility/index.html">Reproducibility notes</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/2_save_load.html">Saving &amp; Restoring</a></li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/3_pruning.html">Pruning</a></li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/4_distillation.html">Distillation</a></li>
@@ -341,8 +348,10 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.dflash.html">dflash</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.eagle.html">eagle</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.external.html">external</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.losses.html">losses</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.medusa.html">medusa</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.mode.html">mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.mtp.html">mtp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.plugins.html">plugins</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.speculative_decoding.html">speculative_decoding</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.utils.html">utils</a></li>
@@ -453,7 +462,9 @@ data-aria-dark="Switch to auto color mode">
 <li><a class="reference internal" href="#modelopt.torch.speculative.config.EagleConfig.eagle_export_rope_scaling"><code class="docutils literal notranslate"><span class="pre">EagleConfig.eagle_export_rope_scaling</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.speculative.config.EagleConfig.eagle_freeze_base_model"><code class="docutils literal notranslate"><span class="pre">EagleConfig.eagle_freeze_base_model</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.speculative.config.EagleConfig.eagle_hidden_state_distillation"><code class="docutils literal notranslate"><span class="pre">EagleConfig.eagle_hidden_state_distillation</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.speculative.config.EagleConfig.eagle_lk_eta"><code class="docutils literal notranslate"><span class="pre">EagleConfig.eagle_lk_eta</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.speculative.config.EagleConfig.eagle_loss_decay_factor"><code class="docutils literal notranslate"><span class="pre">EagleConfig.eagle_loss_decay_factor</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.speculative.config.EagleConfig.eagle_loss_type"><code class="docutils literal notranslate"><span class="pre">EagleConfig.eagle_loss_type</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.speculative.config.EagleConfig.eagle_mix_hidden_states"><code class="docutils literal notranslate"><span class="pre">EagleConfig.eagle_mix_hidden_states</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.speculative.config.EagleConfig.eagle_mix_hidden_states_mode"><code class="docutils literal notranslate"><span class="pre">EagleConfig.eagle_mix_hidden_states_mode</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.speculative.config.EagleConfig.eagle_offline"><code class="docutils literal notranslate"><span class="pre">EagleConfig.eagle_offline</span></code></a></li>
@@ -474,6 +485,18 @@ data-aria-dark="Switch to auto color mode">
 <li><a class="reference internal" href="#modelopt.torch.speculative.config.ExternalDraftConfig.external_tvd_alpha"><code class="docutils literal notranslate"><span class="pre">ExternalDraftConfig.external_tvd_alpha</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.speculative.config.ExternalDraftConfig.external_vocab_swap"><code class="docutils literal notranslate"><span class="pre">ExternalDraftConfig.external_vocab_swap</span></code></a></li>
 <li><a class="reference internal" href="#modelopt.torch.speculative.config.ExternalDraftConfig.model_config"><code class="docutils literal notranslate"><span class="pre">ExternalDraftConfig.model_config</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#modelopt.torch.speculative.config.MTPConfig"><code class="docutils literal notranslate"><span class="pre">MTPConfig</span></code></a><ul>
+<li><a class="reference internal" href="#modelopt.torch.speculative.config.MTPConfig.model_config"><code class="docutils literal notranslate"><span class="pre">MTPConfig.model_config</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.speculative.config.MTPConfig.mtp_adapter"><code class="docutils literal notranslate"><span class="pre">MTPConfig.mtp_adapter</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.speculative.config.MTPConfig.mtp_lk_eta"><code class="docutils literal notranslate"><span class="pre">MTPConfig.mtp_lk_eta</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.speculative.config.MTPConfig.mtp_loss_decay_factor"><code class="docutils literal notranslate"><span class="pre">MTPConfig.mtp_loss_decay_factor</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.speculative.config.MTPConfig.mtp_loss_type"><code class="docutils literal notranslate"><span class="pre">MTPConfig.mtp_loss_type</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.speculative.config.MTPConfig.mtp_mix_hidden_states"><code class="docutils literal notranslate"><span class="pre">MTPConfig.mtp_mix_hidden_states</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.speculative.config.MTPConfig.mtp_mix_hidden_states_mode"><code class="docutils literal notranslate"><span class="pre">MTPConfig.mtp_mix_hidden_states_mode</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.speculative.config.MTPConfig.mtp_ttt_steps"><code class="docutils literal notranslate"><span class="pre">MTPConfig.mtp_ttt_steps</span></code></a></li>
+<li><a class="reference internal" href="#modelopt.torch.speculative.config.MTPConfig.mtp_use_torch_compile"><code class="docutils literal notranslate"><span class="pre">MTPConfig.mtp_use_torch_compile</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#modelopt.torch.speculative.config.MedusaConfig"><code class="docutils literal notranslate"><span class="pre">MedusaConfig</span></code></a><ul>
@@ -540,7 +563,10 @@ data-aria-dark="Switch to auto color mode">
 <tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.speculative.config.ExternalDraftConfig" title="modelopt.torch.speculative.config.ExternalDraftConfig"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExternalDraftConfig</span></code></a></p></td>
 <td><p>External (standalone) draft model config.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.speculative.config.MedusaConfig" title="modelopt.torch.speculative.config.MedusaConfig"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MedusaConfig</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#modelopt.torch.speculative.config.MTPConfig" title="modelopt.torch.speculative.config.MTPConfig"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MTPConfig</span></code></a></p></td>
+<td><p>Offline training settings for a checkpoint-native MTP module.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#modelopt.torch.speculative.config.MedusaConfig" title="modelopt.torch.speculative.config.MedusaConfig"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MedusaConfig</span></code></a></p></td>
 <td><p>Medusa config.</p></td>
 </tr>
 </tbody>
@@ -800,8 +826,18 @@ data-aria-dark="Switch to auto color mode">
 <dd></dd></dl>
 
 <dl class="py attribute">
+<dt class="sig sig-object py" id="modelopt.torch.speculative.config.EagleConfig.eagle_lk_eta">
+<span class="sig-name descname"><span class="pre">eagle_lk_eta</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#modelopt.torch.speculative.config.EagleConfig.eagle_lk_eta" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
 <dt class="sig sig-object py" id="modelopt.torch.speculative.config.EagleConfig.eagle_loss_decay_factor">
 <span class="sig-name descname"><span class="pre">eagle_loss_decay_factor</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#modelopt.torch.speculative.config.EagleConfig.eagle_loss_decay_factor" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modelopt.torch.speculative.config.EagleConfig.eagle_loss_type">
+<span class="sig-name descname"><span class="pre">eagle_loss_type</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'soft_target_ce'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'lk_lambda'</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#modelopt.torch.speculative.config.EagleConfig.eagle_loss_type" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
@@ -900,6 +936,59 @@ hidden states, projected by the base lm_head to obtain teacher logits.</p>
 <span class="sig-name descname"><span class="pre">model_config</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'extra':</span> <span class="pre">'forbid',</span> <span class="pre">'validate_assignment':</span> <span class="pre">True}</span></span><a class="headerlink" href="#modelopt.torch.speculative.config.ExternalDraftConfig.model_config" title="Link to this definition">#</a></dt>
 <dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
 </dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="modelopt.torch.speculative.config.MTPConfig">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">MTPConfig</span></span><a class="headerlink" href="#modelopt.torch.speculative.config.MTPConfig" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference internal" href="modelopt.torch.opt.config.html#modelopt.torch.opt.config.ModeloptBaseConfig" title="modelopt.torch.opt.config.ModeloptBaseConfig"><code class="xref py py-class docutils literal notranslate"><span class="pre">ModeloptBaseConfig</span></code></a></p>
+<p>Offline training settings for a checkpoint-native MTP module.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modelopt.torch.speculative.config.MTPConfig.model_config">
+<span class="sig-name descname"><span class="pre">model_config</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'extra':</span> <span class="pre">'forbid',</span> <span class="pre">'validate_assignment':</span> <span class="pre">True}</span></span><a class="headerlink" href="#modelopt.torch.speculative.config.MTPConfig.model_config" title="Link to this definition">#</a></dt>
+<dd><p>Configuration for the model, should be a dictionary conforming to [<cite>ConfigDict</cite>][pydantic.config.ConfigDict].</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modelopt.torch.speculative.config.MTPConfig.mtp_adapter">
+<span class="sig-name descname"><span class="pre">mtp_adapter</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></span><a class="headerlink" href="#modelopt.torch.speculative.config.MTPConfig.mtp_adapter" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modelopt.torch.speculative.config.MTPConfig.mtp_lk_eta">
+<span class="sig-name descname"><span class="pre">mtp_lk_eta</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#modelopt.torch.speculative.config.MTPConfig.mtp_lk_eta" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modelopt.torch.speculative.config.MTPConfig.mtp_loss_decay_factor">
+<span class="sig-name descname"><span class="pre">mtp_loss_decay_factor</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#modelopt.torch.speculative.config.MTPConfig.mtp_loss_decay_factor" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modelopt.torch.speculative.config.MTPConfig.mtp_loss_type">
+<span class="sig-name descname"><span class="pre">mtp_loss_type</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'lk_lambda'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'soft_target_ce'</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#modelopt.torch.speculative.config.MTPConfig.mtp_loss_type" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modelopt.torch.speculative.config.MTPConfig.mtp_mix_hidden_states">
+<span class="sig-name descname"><span class="pre">mtp_mix_hidden_states</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#modelopt.torch.speculative.config.MTPConfig.mtp_mix_hidden_states" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modelopt.torch.speculative.config.MTPConfig.mtp_mix_hidden_states_mode">
+<span class="sig-name descname"><span class="pre">mtp_mix_hidden_states_mode</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'uniform_layer_sample'</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#modelopt.torch.speculative.config.MTPConfig.mtp_mix_hidden_states_mode" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modelopt.torch.speculative.config.MTPConfig.mtp_ttt_steps">
+<span class="sig-name descname"><span class="pre">mtp_ttt_steps</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></span><a class="headerlink" href="#modelopt.torch.speculative.config.MTPConfig.mtp_ttt_steps" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="modelopt.torch.speculative.config.MTPConfig.mtp_use_torch_compile">
+<span class="sig-name descname"><span class="pre">mtp_use_torch_compile</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" href="#modelopt.torch.speculative.config.MTPConfig.mtp_use_torch_compile" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
 
 </dd></dl>
 

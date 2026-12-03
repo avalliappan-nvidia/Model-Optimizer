@@ -29,11 +29,19 @@ speculative
 
 
 
+   modelopt.torch.speculative.losses
+
+
+
    modelopt.torch.speculative.medusa
 
 
 
    modelopt.torch.speculative.mode
+
+
+
+   modelopt.torch.speculative.mtp
 
 
 

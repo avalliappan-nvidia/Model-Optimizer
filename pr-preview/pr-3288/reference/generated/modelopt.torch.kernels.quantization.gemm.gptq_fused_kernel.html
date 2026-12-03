@@ -2,7 +2,7 @@
 <html lang="en" data-accent-color="green" data-content_root="../../">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>gptq_fused_kernel - Model Optimizer 0.0.1.dev1+g3527452f6</title><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="nvfp4_fp8_sweep" href="modelopt.torch.kernels.quantization.gemm.nvfp4_fp8_sweep.html" /><link rel="prev" title="fp8_kernel" href="modelopt.torch.kernels.quantization.gemm.fp8_kernel.html" /><script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>gptq_fused_kernel - Model Optimizer 0.0.1.dev1+g24d493d5f</title><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="nvfp4_fp8_sweep" href="modelopt.torch.kernels.quantization.gemm.nvfp4_fp8_sweep.html" /><link rel="prev" title="fp8_kernel" href="modelopt.torch.kernels.quantization.gemm.fp8_kernel.html" /><script>
     function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
     setColorMode(localStorage._theme||"auto");
   </script><link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e1a1ceaf" />
@@ -104,6 +104,13 @@ data-aria-dark="Switch to auto color mode">
 </ul>
 </li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/quantization_aware_training_and_distillation.html">Quantization-Aware Training and Distillation</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/evaluation/index.html">Evaluation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../announcements/evaluating_models_efficiently_during_optimization_experiments/index.html">Evaluating Models Efficiently During Optimization Experiments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../announcements/evaluating_models_efficiently_during_optimization_experiments/reproducibility/index.html">Reproducibility notes</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/2_save_load.html">Saving &amp; Restoring</a></li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/3_pruning.html">Pruning</a></li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../guides/4_distillation.html">Distillation</a></li>
@@ -341,8 +348,10 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.dflash.html">dflash</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.eagle.html">eagle</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.external.html">external</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.losses.html">losses</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.medusa.html">medusa</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.mode.html">mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.mtp.html">mtp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.plugins.html">plugins</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.speculative_decoding.html">speculative_decoding</a></li>
 <li class="toctree-l4"><a class="reference internal" href="modelopt.torch.speculative.utils.html">utils</a></li>
@@ -455,15 +464,15 @@ data-aria-dark="Switch to auto color mode">
           <section id="gptq-fused-kernel">
 <h1>gptq_fused_kernel<a class="headerlink" href="#gptq-fused-kernel" title="Link to this heading">#</a></h1>
 <p id="module-modelopt.torch.kernels.quantization.gemm.gptq_fused_kernel">Fused Triton kernels for GPTQ blockwise weight-update.</p>
-<p>A kernel for scalar (NVFP4) quantization with inline two-level scale computation.
-Fuses scale computation + quantization + per-column GPTQ error propagation into
-one launch per GPTQ block, avoiding the Python-level per-column loop.</p>
+<p>A kernel for scalar (NVFP4) quantization with precomputed FP8 block scales.
+Fuses quantization + per-column GPTQ error propagation into one launch per GPTQ
+block, avoiding the Python-level per-column loop.</p>
 <dl class="simple">
 <dt>Architecture:</dt><dd><ul class="simple">
 <li><p>One Triton program per output row.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">w_full</span> <span class="pre">[BLOCK_SIZE]</span></code> register tensor holds working weights.</p></li>
-<li><p>Per-column: calls <code class="docutils literal notranslate"><span class="pre">nvfp4_scalar_qdq()</span></code> for FP4 QDQ with inline scale
-computation, then propagates error via <code class="docutils literal notranslate"><span class="pre">w_full</span> <span class="pre">-=</span> <span class="pre">err</span> <span class="pre">*</span> <span class="pre">h_inv_row</span></code>.</p></li>
+<li><p>Per-column: calls <code class="docutils literal notranslate"><span class="pre">nvfp4_scalar_quant()</span></code> for FP4 QDQ with the column’s block
+scale, then propagates error via <code class="docutils literal notranslate"><span class="pre">w_full</span> <span class="pre">-=</span> <span class="pre">err</span> <span class="pre">*</span> <span class="pre">h_inv_row</span></code>.</p></li>
 </ul>
 </dd>
 </dl>
@@ -479,17 +488,15 @@ computation, then propagates error via <code class="docutils literal notranslate
 </div>
 <dl class="py function">
 <dt class="sig sig-object py" id="modelopt.torch.kernels.quantization.gemm.gptq_fused_kernel.gptq_fused_block_scalar">
-<span class="sig-name descname"><span class="pre">gptq_fused_block_scalar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">w_block</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">block_amax</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">global_scale</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">h_inv_cho_blk</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quant_block_size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">block_start</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.kernels.quantization.gemm.gptq_fused_kernel.gptq_fused_block_scalar" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">gptq_fused_block_scalar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">w_block</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">block_scale</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">h_inv_cho_blk</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quant_block_size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">block_start</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#modelopt.torch.kernels.quantization.gemm.gptq_fused_kernel.gptq_fused_block_scalar" title="Link to this definition">#</a></dt>
 <dd><p>Run scalar GPTQ (NVFP4) column loop for one block in a single Triton kernel launch.</p>
-<p>Computes FP8-quantized scales from per-block amax inline via
-<code class="xref py py-func docutils literal notranslate"><span class="pre">nvfp4_scalar_qdq()</span></code>, then performs NVFP4 fake quantization and
+<p>Performs NVFP4 fake quantization with the given FP8-quantized block scales and
 GPTQ error propagation per column.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>w_block</strong> (<em>Tensor</em>) – Working weights <code class="docutils literal notranslate"><span class="pre">[num_rows,</span> <span class="pre">block_size]</span></code> (float32).</p></li>
-<li><p><strong>block_amax</strong> (<em>Tensor</em>) – Per-block amax values <code class="docutils literal notranslate"><span class="pre">[num_rows,</span> <span class="pre">n_amax_blocks]</span></code> (float32).</p></li>
-<li><p><strong>global_scale</strong> (<em>float</em>) – Pre-computed <code class="docutils literal notranslate"><span class="pre">global_amax</span> <span class="pre">/</span> <span class="pre">(6.0</span> <span class="pre">*</span> <span class="pre">448.0)</span></code> (scalar).</p></li>
+<li><p><strong>block_scale</strong> (<em>Tensor</em>) – FP8-quantized per-block scales <code class="docutils literal notranslate"><span class="pre">[num_rows,</span> <span class="pre">n_scale_blocks]</span></code> (float32).</p></li>
 <li><p><strong>h_inv_cho_blk</strong> (<em>Tensor</em>) – Block of upper-Cholesky inverse Hessian <code class="docutils literal notranslate"><span class="pre">[block_size,</span> <span class="pre">block_size]</span></code>.</p></li>
 <li><p><strong>quant_block_size</strong> (<em>int</em>) – Number of elements sharing one scale factor.</p></li>
 <li><p><strong>block_start</strong> (<em>int</em>) – Column offset of this block in the full weight matrix.</p></li>

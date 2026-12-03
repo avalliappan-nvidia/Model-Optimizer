@@ -2,7 +2,7 @@
 <html lang="en" data-accent-color="green" data-content_root="../">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Changelog - Model Optimizer 0.0.1.dev1+g3527452f6</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="modelopt API" href="1_modelopt_api.html" /><link rel="prev" title="All GitHub Examples" href="../examples/0_all_examples.html" /><script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Changelog - Model Optimizer 0.0.1.dev1+g24d493d5f</title><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="modelopt API" href="1_modelopt_api.html" /><link rel="prev" title="All GitHub Examples" href="../examples/0_all_examples.html" /><script>
     function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
     setColorMode(localStorage._theme||"auto");
   </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=e1a1ceaf" />
@@ -104,6 +104,13 @@ data-aria-dark="Switch to auto color mode">
 </ul>
 </li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../guides/quantization_aware_training_and_distillation.html">Quantization-Aware Training and Distillation</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="../guides/evaluation/index.html">Evaluation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../announcements/evaluating_models_efficiently_during_optimization_experiments/index.html">Evaluating Models Efficiently During Optimization Experiments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../announcements/evaluating_models_efficiently_during_optimization_experiments/reproducibility/index.html">Reproducibility notes</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../guides/2_save_load.html">Saving &amp; Restoring</a></li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../guides/3_pruning.html">Pruning</a></li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../guides/4_distillation.html">Distillation</a></li>
@@ -341,8 +348,10 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l4"><a class="reference internal" href="generated/modelopt.torch.speculative.dflash.html">dflash</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/modelopt.torch.speculative.eagle.html">eagle</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/modelopt.torch.speculative.external.html">external</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/modelopt.torch.speculative.losses.html">losses</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/modelopt.torch.speculative.medusa.html">medusa</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/modelopt.torch.speculative.mode.html">mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/modelopt.torch.speculative.mtp.html">mtp</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/modelopt.torch.speculative.plugins.html">plugins</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/modelopt.torch.speculative.speculative_decoding.html">speculative_decoding</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/modelopt.torch.speculative.utils.html">utils</a></li>
@@ -407,31 +416,31 @@ data-aria-dark="Switch to auto color mode">
 <li><a class="reference internal" href="#id4">0.47.0 (2026-09-23)</a></li>
 <li><a class="reference internal" href="#id5">0.46.0 (2026-08-18)</a></li>
 <li><a class="reference internal" href="#id7">0.45.0 (2026-07-06)</a></li>
-<li><a class="reference internal" href="#id10">0.44.0 (2026-05-13)</a></li>
-<li><a class="reference internal" href="#id13">0.43.0 (2026-04-16)</a></li>
-<li><a class="reference internal" href="#id15">0.42.0 (2026-03-09)</a></li>
-<li><a class="reference internal" href="#id18">0.41.0 (2026-01-20)</a></li>
-<li><a class="reference internal" href="#id19">0.40.0 (2025-12-12)</a></li>
-<li><a class="reference internal" href="#id21">0.39.0 (2025-11-13)</a></li>
-<li><a class="reference internal" href="#id22">0.37.0 (2025-10-08)</a></li>
-<li><a class="reference internal" href="#id24">0.35.1 (2025-09-20)</a></li>
-<li><a class="reference internal" href="#id25">0.35.0 (2025-09-04)</a></li>
-<li><a class="reference internal" href="#id26">0.33.1 (2025-08-12)</a></li>
-<li><a class="reference internal" href="#id27">0.33.0 (2025-07-14)</a></li>
-<li><a class="reference internal" href="#id28">0.31.0 (2025-06-05)</a></li>
-<li><a class="reference internal" href="#id29">0.29.0 (2025-05-09)</a></li>
-<li><a class="reference internal" href="#id30">0.27.1 (2025-04-15)</a></li>
-<li><a class="reference internal" href="#id31">0.27.0 (2025-04-03)</a></li>
-<li><a class="reference internal" href="#id32">0.25.0 (2025-03-03)</a></li>
-<li><a class="reference internal" href="#id33">0.23.2 (2025-02-19)</a></li>
-<li><a class="reference internal" href="#id34">0.23.1 (2025-02-14)</a></li>
-<li><a class="reference internal" href="#id35">0.23.0 (2025-01-29)</a></li>
-<li><a class="reference internal" href="#id36">0.21.0 (2024-12-03)</a></li>
-<li><a class="reference internal" href="#id37">0.19.0 (2024-10-23)</a></li>
-<li><a class="reference internal" href="#id38">0.17.0 (2024-09-11)</a></li>
-<li><a class="reference internal" href="#id39">0.15.0 (2024-07-25)</a></li>
-<li><a class="reference internal" href="#id40">0.13.0 (2024-06-14)</a></li>
-<li><a class="reference internal" href="#id42">0.11.0 (2024-05-07)</a></li>
+<li><a class="reference internal" href="#id11">0.44.0 (2026-05-13)</a></li>
+<li><a class="reference internal" href="#id14">0.43.0 (2026-04-16)</a></li>
+<li><a class="reference internal" href="#id16">0.42.0 (2026-03-09)</a></li>
+<li><a class="reference internal" href="#id19">0.41.0 (2026-01-20)</a></li>
+<li><a class="reference internal" href="#id20">0.40.0 (2025-12-12)</a></li>
+<li><a class="reference internal" href="#id22">0.39.0 (2025-11-13)</a></li>
+<li><a class="reference internal" href="#id23">0.37.0 (2025-10-08)</a></li>
+<li><a class="reference internal" href="#id25">0.35.1 (2025-09-20)</a></li>
+<li><a class="reference internal" href="#id26">0.35.0 (2025-09-04)</a></li>
+<li><a class="reference internal" href="#id27">0.33.1 (2025-08-12)</a></li>
+<li><a class="reference internal" href="#id28">0.33.0 (2025-07-14)</a></li>
+<li><a class="reference internal" href="#id29">0.31.0 (2025-06-05)</a></li>
+<li><a class="reference internal" href="#id30">0.29.0 (2025-05-09)</a></li>
+<li><a class="reference internal" href="#id31">0.27.1 (2025-04-15)</a></li>
+<li><a class="reference internal" href="#id32">0.27.0 (2025-04-03)</a></li>
+<li><a class="reference internal" href="#id33">0.25.0 (2025-03-03)</a></li>
+<li><a class="reference internal" href="#id34">0.23.2 (2025-02-19)</a></li>
+<li><a class="reference internal" href="#id35">0.23.1 (2025-02-14)</a></li>
+<li><a class="reference internal" href="#id36">0.23.0 (2025-01-29)</a></li>
+<li><a class="reference internal" href="#id37">0.21.0 (2024-12-03)</a></li>
+<li><a class="reference internal" href="#id38">0.19.0 (2024-10-23)</a></li>
+<li><a class="reference internal" href="#id39">0.17.0 (2024-09-11)</a></li>
+<li><a class="reference internal" href="#id40">0.15.0 (2024-07-25)</a></li>
+<li><a class="reference internal" href="#id41">0.13.0 (2024-06-14)</a></li>
+<li><a class="reference internal" href="#id43">0.11.0 (2024-05-07)</a></li>
 </ul>
 </div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
   </aside>
@@ -477,41 +486,88 @@ data-aria-dark="Switch to auto color mode">
 <li><p><code class="docutils literal notranslate"><span class="pre">max</span></code>, <code class="docutils literal notranslate"><span class="pre">imatrix</span></code> and <code class="docutils literal notranslate"><span class="pre">local_hessian</span></code> calibration of <code class="docutils literal notranslate"><span class="pre">iq1_s</span></code>, <code class="docutils literal notranslate"><span class="pre">iq1_m</span></code>, <code class="docutils literal notranslate"><span class="pre">iq2_xxs</span></code>, <code class="docutils literal notranslate"><span class="pre">iq2_xs</span></code> and <code class="docutils literal notranslate"><span class="pre">iq2_s</span></code> now derive each block’s super-block scale from the weights and match each block’s output energy (<code class="docutils literal notranslate"><span class="pre">local_hessian</span></code> under each block’s Hessian), in place of fixed per-format scale anchors, which lowered KL divergence in all our tests (by up to half at IQ1) and matches or beats llama.cpp’s own imatrix quantizer in most of them. <code class="docutils literal notranslate"><span class="pre">gptq</span></code> derives the scale too and gives each output row a gain of one under its Hessian: KL fell on dense MLPs (by up to 40% at IQ1) and ranged from 19% lower to 3% higher on routed MoE experts alone.</p></li>
 <li><p>Add <code class="docutils literal notranslate"><span class="pre">context_quant_level</span></code> to KL-divergence AutoQuantize (<code class="docutils literal notranslate"><span class="pre">method={&quot;method&quot;:</span> <span class="pre">&quot;kl_div&quot;,</span> <span class="pre">&quot;context_quant_level&quot;:</span> <span class="pre">&quot;lowest&quot;}</span></code>, or <code class="docutils literal notranslate"><span class="pre">method_options:</span> <span class="pre">{context_quant_level:</span> <span class="pre">lowest}</span></code> in a recipe): each candidate is scored with every other searched layer at its lowest-bit format (an int picks the format by its 0-based index from the lowest), so low-bit budgets go to the layers whose error compounds most once the whole model is quantized. <code class="docutils literal notranslate"><span class="pre">&quot;lowest&quot;</span></code> is a good default; a context nearer the target budget measured the same in our tests.</p></li>
 <li><p>GPTQ calibration is 25-35% faster in our MoE-expert and dense-MLP tests, with the GGML IQ formats and with NVFP4 under <code class="docutils literal notranslate"><span class="pre">fused:</span> <span class="pre">true</span></code>. Results change only at round-off.</p></li>
-<li><p>Add experimental GPTQ-initialized Gumbel-Softmax refinement for the five native IQ formats, preserving native packed checkpoints and the paired GPTQ baseline.</p></li>
+<li><p>GPTQ now defaults to <code class="docutils literal notranslate"><span class="pre">fused=True</span></code>, running the fused Triton update for static NVFP4 weights on SM89+ (4/6 scaling and other formats keep the unfused loop). Set <code class="docutils literal notranslate"><span class="pre">fused:</span> <span class="pre">false</span></code> to restore the previous behavior.</p></li>
+<li><p>The fused NVFP4 GPTQ update runs its kernel 2-3x faster, with the same results.</p></li>
+<li><p>GPTQ retries a Hessian that does not factor at 10x and then 100x the damping before falling back to plain rounding, so weights whose Hessian a few outlier input channels dominate are still calibrated by GPTQ.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mtq.auto_quantize</span></code>’s weight search now runs on a model whose routed experts are sharded expert-parallel: each rank scores its own share of the calibration data, and every rank picks the same formats. In our tests those matched one process scoring the same batches, except where floating-point order tipped a near tie. On a model <code class="docutils literal notranslate"><span class="pre">load_pretrained</span></code> distributes over several ranks, replicated, FSDP2-sharded or expert-parallel, a search now refuses a format whose activation quantizers use a static bias, which calibration would load on each rank from its own data, or not at all, and, on an expert-parallel model, GPTQ candidates on the routed experts and a static scale of their inputs kept per token or in static blocks, whose shape routing changes; use a dynamic bias, and per-tensor or fixed-size dynamic-block scales for the experts’ inputs.</p></li>
+<li><p>FSDP2 weight access accepts opt-in <code class="docutils literal notranslate"><span class="pre">rollback=True</span></code> to isolate staged aliases and coordinate recoverable local failures; callers retain backups to restore any values already published.</p></li>
 </ul>
 <p><em>Quantization - QAT / QAD</em></p>
+<ul class="simple">
+<li><p>Add a <a class="reference external" href="https://github.com/NVIDIA/Model-Optimizer/tree/main/examples/megatron_bridge/tutorials/Qwen3.6-35B-A3B/kto/" rel="noopener noreferrer" target="_blank">QAKTO tutorial</a>
+for reducing doomed reasoning loops in NVFP4 Qwen3.6-35B-A3B, with benchmark results and NeMo RL training examples.</p></li>
+</ul>
 <p><em>Quantization - Export &amp; Deployment</em></p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">examples/hf_ptq/convert_ggml_to_int8.py</span></code> now also converts GGML exports that hold other formats (FP8, NVFP4, KV cache quantization): their GGML layers become ModelOpt <code class="docutils literal notranslate"><span class="pre">INT8_PB_WO</span></code> layers beside the rest of the export, which vLLM newer than 0.34.0 serves. Exports with only GGML layers still become compressed-tensors, and fused MoE experts now convert in both.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">register_quant_backend</span></code> takes an optional <code class="docutils literal notranslate"><span class="pre">export_converter</span></code>: a function that converts, in place, the quantizers of a custom quantization backend into ones that the export writes, such as static NVFP4 weight quantizers holding the backend’s scales. The Hugging Face checkpoint exports of a transformers model (<code class="docutils literal notranslate"><span class="pre">export_hf_checkpoint</span></code>, <code class="docutils literal notranslate"><span class="pre">examples/llm_qat/export.py</span></code> and <code class="docutils literal notranslate"><span class="pre">export_speculative_decoding</span></code>) run it before they build the quantization config and pack the weights, so such a model exports without a conversion step of its own. A sharded (FSDP2 or expert-parallel), offloaded or layerwise export refuses such a model.</p></li>
 </ul>
 <p><em>Quantization - Recipes</em></p>
 <ul class="simple">
 <li><p>Add a sub-4-bit AutoQuantize recipe for Qwen3.6-35B-A3B at 2.75 bits, which searches the routed experts over GGML IQ2 formats with GPTQ and imatrix, weight-only NVFP4 and FP8, and BF16. Select it under <code class="docutils literal notranslate"><span class="pre">models/Qwen/Qwen3.6-35B-A3B/auto_quantize/</span></code>.</p></li>
+<li><p>The streaming Kimi-K3 converter (<code class="docutils literal notranslate"><span class="pre">examples/kimi/kimi_k3/quantize_to_nvfp4.py</span></code>) now resolves each module’s format from the recipe’s <code class="docutils literal notranslate"><span class="pre">quant_cfg</span></code> and rejects layouts it cannot write. Add the checkpoint-mirror recipe for <code class="docutils literal notranslate"><span class="pre">nvidia/Kimi-K3.1-Pro-NVFP4</span></code> under <code class="docutils literal notranslate"><span class="pre">models/moonshotai/Kimi-K3.1-Pro/ptq/</span></code>.</p></li>
+<li><p>Add a sub-4-bit AutoQuantize recipe for NVIDIA Nemotron 3.5 Bolt 74B-A9B at 2.0625 expert bits, under <code class="docutils literal notranslate"><span class="pre">models/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16/auto_quantize/</span></code>. <code class="docutils literal notranslate"><span class="pre">examples/hf_ptq/hf_ptq.py</span></code> now loads, searches and finalizes this checkpoint, with <code class="docutils literal notranslate"><span class="pre">--trust_remote_code</span></code>.</p></li>
 </ul>
 <p><em>Speculative Decoding</em></p>
+<ul class="simple">
+<li><p>Offline training of the plain DFlash draft now supports context parallelism (<code class="docutils literal notranslate"><span class="pre">training.cp_size</span> <span class="pre">&gt;</span> <span class="pre">1</span></code>); other DFlash-family setups with <code class="docutils literal notranslate"><span class="pre">cp_size</span> <span class="pre">&gt;</span> <span class="pre">1</span></code> now raise an error.</p></li>
+</ul>
 <p><em>Megatron Framework (M-LM / M-Bridge)</em></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">examples/megatron_bridge/export_quantized_megatron_to_hf.py</span></code> now exports through Megatron-Bridge (<code class="docutils literal notranslate"><span class="pre">AutoBridge.save_hf_pretrained_modelopt</span></code>) at any tensor, expert or pipeline parallelism when the installed Megatron-Bridge provides it and can export every enabled quantizer, writing the quantization config inline in <code class="docutils literal notranslate"><span class="pre">config.json</span></code> only (no <code class="docutils literal notranslate"><span class="pre">hf_quant_config.json</span></code>). Otherwise, e.g. for KV-cache quantizers before Megatron-Bridge #7057, GGML / IQ formats, <code class="docutils literal notranslate"><span class="pre">--export_extra_modules</span></code> or a model whose bridge post-processes exported weights (e.g. Nemotron 3.5 Super VL), ModelOpt’s Megatron exporter writes it at <code class="docutils literal notranslate"><span class="pre">--tp_size</span> <span class="pre">1</span></code> (GGML / IQ also at <code class="docutils literal notranslate"><span class="pre">--pp_size</span> <span class="pre">1</span></code>); <code class="docutils literal notranslate"><span class="pre">--modelopt_megatron_exporter</span></code> selects it explicitly. A VLM’s language-model-only QAD checkpoint is loaded over the source’s Hugging Face weights, so Megatron-Bridge’s export carries the source’s vision tower.</p></li>
+</ul>
 <p><em>Misc</em></p>
 <ul class="simple">
 <li><p>Move agent skills to the repository-root <code class="docutils literal notranslate"><span class="pre">skills/</span></code> directory, with symlinks for agent discovery.</p></li>
 <li><p>Prefix agent skill names with <code class="docutils literal notranslate"><span class="pre">modelopt-</span></code>; existing names remain available as forwarding stubs.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">hf</span></code> extra now supports transformers up to 5.23 (previously below 5.19), which current Megatron-Bridge requires.</p></li>
+<li><p>Expert-parallel loading and export now support Muse Spark (transformers 5.20+), whose experts normalize their outputs with a post-expert norm; models from remote code with such norms load, but their export refuses the norms.</p></li>
 </ul>
 <p><strong>Backward Breaking Changes</strong></p>
+<ul class="simple">
+<li><p>A distributed <code class="docutils literal notranslate"><span class="pre">mtq.auto_quantize</span></code> weight search now resumes only when every rank holds its own file from the same run, world size, distribution plan, parallel groups and DTensor weight placements. Pipeline-parallel searches, tensor- or expert-parallel runs given a file written before this release, and one process given a file that several ranks wrote with this release no longer resume: start over with a new checkpoint path, or re-solve the saved scores with <code class="docutils literal notranslate"><span class="pre">mtq.get_auto_quantize_config(search_state,</span> <span class="pre">constraints)</span></code>.</p></li>
+<li><p>On a model <code class="docutils literal notranslate"><span class="pre">load_pretrained</span></code> distributes over several ranks, replicated or FSDP2-sharded, <code class="docutils literal notranslate"><span class="pre">mtq.auto_quantize</span></code>’s weight search now refuses a format whose activation quantizers use a static bias, and so the checkpoints of such searches; use a dynamic bias, or search in a single process.</p></li>
+<li><p>The Qwen3-8B DFlash2 streaming launcher example (<code class="docutils literal notranslate"><span class="pre">tools/launcher/examples/Qwen/Qwen3-8B/hf_streaming_dflash2.yaml</span></code>) now exports the drafter to <code class="docutils literal notranslate"><span class="pre">/scratchspace/dflash2/export</span></code> (was <code class="docutils literal notranslate"><span class="pre">/scratchspace/export</span></code>) and pins its vLLM image by digest, which Slurm can pull only with enroot 4.0 or later. On older enroot, point both vLLM tasks’ <code class="docutils literal notranslate"><span class="pre">slurm_config.container</span></code> at a <code class="docutils literal notranslate"><span class="pre">.sqsh</span></code> built from that digest, as the example’s header shows.</p></li>
+</ul>
 <p><strong>Deprecations</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">modelopt.torch.export.export_mcore_gpt_to_hf</span></code> is deprecated and planned for removal in 0.51.0; it now emits a <code class="docutils literal notranslate"><span class="pre">DeprecationWarning</span></code>. Where it supports the checkpoint, export with Megatron-Bridge’s <code class="docutils literal notranslate"><span class="pre">AutoBridge.save_hf_pretrained_modelopt</span></code> instead, as <code class="docutils literal notranslate"><span class="pre">examples/megatron_bridge/export_quantized_megatron_to_hf.py</span></code> does (set up as in <a class="reference external" href="https://github.com/NVIDIA/Model-Optimizer/tree/main/examples/megatron_bridge#pre-requisites" rel="noopener noreferrer" target="_blank">examples/megatron_bridge/README.md</a>); the function’s docstring lists what Megatron-Bridge doesn’t export yet.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">export_mcore_gpt_to_hf</span></code> doesn’t support Megatron-Bridge 0.8’s hybrid Qwen3.5 models and now refuses them; export them with Megatron-Bridge’s <code class="docutils literal notranslate"><span class="pre">AutoBridge.save_hf_pretrained_modelopt</span></code>, which doesn’t cover GGML / IQ formats or EAGLE modules.</p></li>
+</ul>
 <p><strong>Bug Fixes</strong></p>
 <p><em>Quantization</em></p>
 <ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">capture_quantized_weight_export_state</span></code> now works on FSDP2-sharded (DTensor) weights; it raised on them, and could pick another weight’s quantizer when local shards were empty.</p></li>
 <li><p>NVFP4 weight export (Hugging Face checkpoints without TensorRT-LLM, and ONNX) now normalizes weights by the correctly rounded reciprocal of the block scale, as the Triton NVFP4 fake quant does, so a weight on an exact E2M1 rounding boundary no longer packs to a neighboring FP4 value; the Triton fake quant and FP8 scale sweep can also change at such boundaries. Re-export affected NVFP4 checkpoints.</p></li>
 <li><p>Unified HF export now writes model-hub tensor names for models with 3-D weights that do not stack experts. GGML exports of MoE models whose conversion mapping fuses experts, and models with a short convolution such as GLM-5.3-Flash, fell back to transformers’ in-memory names, which vLLM cannot load. Re-export affected checkpoints.</p></li>
+<li><p>Fixed a KV-cache length mismatch that could interrupt layerwise GPTQ calibration of Hugging Face models such as Qwen3 in ModelOpt 0.48.0.</p></li>
+<li><p>With <code class="docutils literal notranslate"><span class="pre">mto.enable_huggingface_checkpointing()</span></code> and transformers before 5.21, <code class="docutils literal notranslate"><span class="pre">save_pretrained</span></code> no longer fails on Hugging Face MoE models with quantized fused experts, and <code class="docutils literal notranslate"><span class="pre">from_pretrained</span></code> restores them. A Qwen3-VL-MoE checkpoint does not load on those versions, so save and restore the live model with <code class="docutils literal notranslate"><span class="pre">mto.save</span></code> and <code class="docutils literal notranslate"><span class="pre">mto.restore</span></code> instead.</p></li>
+<li><p>For dense Qwen3.5 checkpoints with an LM-head size mismatch in TensorRT-LLM 1.3.0, use <code class="docutils literal notranslate"><span class="pre">model_type/qwen3_5/auto_quantize/w4a8_awq_beta_fp8_at_6p0bits-decoder_only</span></code> to keep the output head unquantized and outside the 6-bit decoder budget. Rerun from the original weights and omit <code class="docutils literal notranslate"><span class="pre">--auto_quantize_checkpoint</span></code> or give it a fresh path.</p></li>
+<li><p>Fix Hugging Face exports of a model downloaded with <code class="docutils literal notranslate"><span class="pre">huggingface_hub</span></code> 1.32 or later into the configured Hugging Face cache (<code class="docutils literal notranslate"><span class="pre">HF_HUB_CACHE</span></code>) missing <code class="docutils literal notranslate"><span class="pre">tokenizer.json</span></code> and other files the Hub stores with Git LFS (e.g. <code class="docutils literal notranslate"><span class="pre">tokenizer.model</span></code>), and the Kimi-K3 and DeepSeek-V4 NVFP4 converters failing on such a model. Copy the missing files from the source checkpoint into affected exports (or re-export them) and rerun failed conversions.</p></li>
+<li><p>Calibration of a model spread over several GPUs no longer fails with an illegal memory access under <code class="docutils literal notranslate"><span class="pre">PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True</span></code>: clearing the CUDA cache now waits for every GPU’s queued work first.</p></li>
+<li><p>AutoQuantize now counts the <code class="docutils literal notranslate"><span class="pre">up_proj</span></code> of non-gated fused MoE experts in its cost, which counted only half of each such expert and so exceeded <code class="docutils literal notranslate"><span class="pre">effective_bits</span></code>. A search resumed from an older checkpoint solves with recomputed costs; re-solving such a checkpoint without the model with <code class="docutils literal notranslate"><span class="pre">get_auto_quantize_config</span></code> warns that its costs may be stale.</p></li>
+<li><p>On a tensor-parallel model from transformers 5.16, AutoQuantize now counts a sharded linear’s DTensor weight once in its cost rather than once per tensor-parallel rank; such a model’s earlier checkpoint is refused rather than resumed (see Backward Breaking Changes). An FSDP2 search that selects a SmoothQuant format now folds its scales into the sharded weights instead of failing at its end.</p></li>
 </ul>
 <p><em>ONNX</em></p>
 <ul class="simple">
+<li><p>Fix ONNX AutoCast retaining one full-graph activation dump per calibration sample during inference: samples are now folded into the running per-tensor statistics as they arrive, so this retention no longer scales with the number of samples in <code class="docutils literal notranslate"><span class="pre">calibration_data</span></code>. Loading the input data itself (a JSON input list, or a single NPZ holding multiple samples) still materializes every sample’s inputs.</p></li>
 <li><p>ONNX AutoCast now keeps the variance of decomposed RMSNorm and unfused LayerNorm in FP32 for both FP16 and BF16 conversion, so FP16 models converted without calibration data no longer give wrong outputs on execution providers such as TensorRT-RTX. Reconvert affected models.</p></li>
 <li><p>Fix <code class="docutils literal notranslate"><span class="pre">--dq_only</span></code> ONNX export producing a model that ONNX Runtime cannot load when the weights are quantized to an unsigned type. Such exports now load and match the source model.</p></li>
+<li><p>Fix blocked INT4 ONNX exports using the wrong dequantization axis for transposed weights, which prevented TensorRT and ONNX Runtime from executing affected models. Re-export affected models.</p></li>
+<li><p>Fix ONNX INT4 AWQ-Lite computing per-block weight scales from the wrong rows, which skewed the scale search. Re-run AWQ-Lite quantization on affected models.</p></li>
+<li><p>Fix ONNX quantization failing with “No Op registered” on models that use ONNX Runtime’s default-domain <code class="docutils literal notranslate"><span class="pre">SimplifiedLayerNormalization</span></code>, such as onnx-community Llama, Qwen3 and Gemma 3 exports. With TensorRT Python installed on Linux, TensorRT plugin discovery can still reject these models.</p></li>
 </ul>
 <p><em>Speculative Decoding</em></p>
 <p><em>Megatron Framework (M-LM / M-Bridge)</em></p>
 <ul class="simple">
 <li><p>Preserve model-specific hybrid stacks when selecting MoE expert layouts in Megatron-Bridge, and reject grouped GEMM when a custom factory returns sequential experts. Custom built stack <code class="docutils literal notranslate"><span class="pre">ModuleSpec</span></code> values are now rejected; assign a named factory function instead.</p></li>
+<li><p>Fix restoring a Megatron checkpoint of non-gated grouped MoE experts (e.g. squared ReLU) with per-channel weight quantizers (e.g. <code class="docutils literal notranslate"><span class="pre">INT8_DEFAULT_CFG</span></code>, <code class="docutils literal notranslate"><span class="pre">FP8_PER_CHANNEL_PER_TOKEN_CFG</span></code>) at another tensor-parallel size, which failed with a CUDA device-side assert or a checkpoint shape mismatch. Gated (SwiGLU) experts’ per-channel state must still load at the expert tensor-parallel size it was saved at: <code class="docutils literal notranslate"><span class="pre">restore_sharded_modelopt_state</span></code> into an unquantized model now raises at another size, but a load into an already quantized model does not check it.</p></li>
+<li><p>Fix a sparse gated (SwiGLU) MLP’s <code class="docutils literal notranslate"><span class="pre">linear_fc1</span></code> weight mask loading on the wrong rows when a Megatron checkpoint is restored at another tensor-parallel size. Checkpoints saved by earlier versions (and re-saves of them) keep the old layout and load only through <code class="docutils literal notranslate"><span class="pre">restore_sharded_modelopt_state</span></code> into a model that isn’t sparsified yet, at their saved tensor-parallel size (at another size their masks load on the wrong rows, with no error); any other load fails with a missing key, so load such a checkpoint without ModelOpt state (weights only) with an earlier version.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">export_mcore_gpt_to_hf</span></code> and Megatron-Bridge’s quantized export now refuse AWQ (including weight-only <code class="docutils literal notranslate"><span class="pre">INT4_AWQ_CFG</span></code>) and SmoothQuant models instead of writing weights still scaled by the AWQ / SmoothQuant <code class="docutils literal notranslate"><span class="pre">pre_quant_scale</span></code>. Quantize and export such models from Hugging Face with <code class="docutils literal notranslate"><span class="pre">examples/hf_ptq/hf_ptq.py</span></code>, and re-export affected checkpoints.</p></li>
+<li><p>Fix calibration with context parallelism failing on newer Megatron-Core with <code class="docutils literal notranslate"><span class="pre">get_batch_on_this_cp_rank()</span> <span class="pre">missing</span> <span class="pre">1</span> <span class="pre">required</span> <span class="pre">positional</span> <span class="pre">argument:</span> <span class="pre">'dynamic_cp'</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">export_mcore_gpt_to_hf</span></code> now refuses quantization formats it writes no valid quantization config for (e.g. INT4, MXFP8, MXFP4) instead of exporting weights the checkpoint does not describe, and refuses an export whose config-writing rank (the last pipeline stage’s first rank) holds no quantized layer while other ranks do. Quantize and export the Hugging Face model instead, or use Megatron-Bridge’s <code class="docutils literal notranslate"><span class="pre">AutoBridge.save_hf_pretrained_modelopt</span></code> for the formats it supports.</p></li>
+<li><p>Fix a sparse Megatron model quantized on top saving only the first tensor-parallel rank’s weight masks in its checkpoint at tensor-parallel size &gt; 1. Such checkpoints saved by earlier versions no longer load, even at their saved tensor-parallel size: re-save them from the original sparse model (restoring and re-saving one cannot recover the missing masks).</p></li>
+<li><p>Fix quantizing Megatron-Core MoE models with grouped GEMM experts on Transformer Engine 2.21 and later, which failed or left the expert weights unquantized.</p></li>
 </ul>
 <p><em>Misc</em></p>
 </section>
@@ -542,6 +598,7 @@ AutoQuantize path and preserve their linear-attention fusion groups during mixed
 <li><p>Add <code class="docutils literal notranslate"><span class="pre">hessian_input_dtype</span></code> to the GPTQ and <code class="docutils literal notranslate"><span class="pre">local_hessian</span></code> algorithm configs. <code class="docutils literal notranslate"><span class="pre">bfloat16</span></code> accumulates the float32 Hessian with a tensor-core GEMM on bfloat16 activations, several times faster and without a float32 copy of each batch; the default <code class="docutils literal notranslate"><span class="pre">float32</span></code> keeps the existing float32 GEMM.</p></li>
 <li><p>GPTQ and imatrix calibration of <code class="docutils literal notranslate"><span class="pre">iq1_s</span></code>, <code class="docutils literal notranslate"><span class="pre">iq1_m</span></code>, <code class="docutils literal notranslate"><span class="pre">iq2_xxs</span></code>, <code class="docutils literal notranslate"><span class="pre">iq2_xs</span></code> and <code class="docutils literal notranslate"><span class="pre">iq2_s</span></code> now keep each weight’s chosen super-block scales and search importance, and leave the weight unrounded instead of overwriting it with its decoding. QAD from such a checkpoint starts from the calibrated codes and trains codes under those fixed scales.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">hf_ptq.py</span></code> calibrates Qwen3.8 (<code class="docutils literal notranslate"><span class="pre">qwen4_exp</span></code>) without running its QSA indexer’s per-query Python loop when every visible key fits the indexer’s token budget, with bit-identical results. On Qwen3.8-Flash-Next this saves about two hours of layerwise calibration.</p></li>
+<li><p>Add experimental GPTQ-initialized Gumbel-Softmax refinement for the five native IQ formats. Call <code class="docutils literal notranslate"><span class="pre">modelopt.torch.quantization.ggml.gsq.quantize_iq_gsq</span></code> with an IQ GPTQ config, then activate a refinement budget, or the paired GPTQ baseline, on the returned result.</p></li>
 </ul>
 <p><em>Quantization - QAT / QAD</em></p>
 <ul class="simple">
@@ -565,6 +622,8 @@ AutoQuantize path and preserve their linear-attention fusion groups during mixed
 </ul>
 <p><em>Speculative Decoding</em></p>
 <ul class="simple">
+<li><p>Add a model-agnostic native MTP training API with adapter registration, LK loss by default, optional hidden-state mixing, and standard Hugging Face weight saves. Model-specific adapters and command-line recipes are not yet included.</p></li>
+<li><p>Add reusable masked LK-lambda and soft-target cross-entropy losses, and configurable offline feature mappings for custom speculative training modules.</p></li>
 <li><p>Add uniform-layer hidden-state mixing for Hugging Face and Megatron EAGLE training. Enable it with <code class="docutils literal notranslate"><span class="pre">eagle_mix_hidden_states=True</span></code> and <code class="docutils literal notranslate"><span class="pre">eagle_mix_hidden_states_mode=&quot;uniform_layer_sample&quot;</span></code>; the default <code class="docutils literal notranslate"><span class="pre">sparse_replace</span></code> mode preserves the existing mixing behavior.</p></li>
 <li><p>Streaming datasets accept JSON-encoded conversation and tool fields and preserve per-row chat-template arguments.</p></li>
 <li><p>Add the <strong>external draft</strong> speculative-decoding mode: train a pretrained standalone draft model against a cached base model, instead of grafting a draft head onto the target. Select it with <code class="docutils literal notranslate"><span class="pre">mtsp.convert(draft,</span> <span class="pre">[(&quot;external&quot;,</span> <span class="pre">cfg)])</span></code> or the <code class="docutils literal notranslate"><span class="pre">speculative_external</span></code> recipe; the draft keeps its own embeddings and lm_head and exports as an ordinary HF checkpoint.</p></li>
@@ -586,7 +645,9 @@ AutoQuantize path and preserve their linear-attention fusion groups during mixed
 <li><p>GGML GPTQ checkpoints from <code class="docutils literal notranslate"><span class="pre">examples/megatron_bridge</span></code> keep their calibrated codes when the Megatron checkpoint is reloaded for QAD or export, and layerwise calibration now runs on Megatron vision-language models.</p></li>
 <li><p>The Megatron unified HF export (<code class="docutils literal notranslate"><span class="pre">export_mcore_gpt_to_hf</span></code>) now copies the source checkpoint’s non-model files (tokenizer, processor, remote code, chat templates, …) into the export unchanged, from local disk only. The <code class="docutils literal notranslate"><span class="pre">examples/megatron_bridge</span></code> scripts make a Hugging Face Hub model local first with <code class="docutils literal notranslate"><span class="pre">modelopt.torch.export.ensure_local_checkpoint</span></code>.</p></li>
 <li><p>Add an end-to-end W4A4 NVFP4 PTQ and QAD tutorial for NVIDIA Nemotron 3.5 Super VL, covering chat-data blend preparation, assistant-only distillation, Hugging Face export and vLLM serving. See <a class="reference external" href="https://github.com/NVIDIA/Model-Optimizer/tree/main/examples/megatron_bridge/tutorials/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16/" rel="noopener noreferrer" target="_blank">examples/megatron_bridge/tutorials/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16/README.md</a> for details.</p></li>
-<li><p>Add GLM-5.3-Flash (<code class="docutils literal notranslate"><span class="pre">glm5_next</span></code>) support to <code class="docutils literal notranslate"><span class="pre">examples/megatron_bridge</span></code> PTQ and unified HF export with the <code class="docutils literal notranslate"><span class="pre">models/zai-org/GLM-5.3-Flash-BF16/ptq/nvfp4_experts_dense_mlp-kv_fp8_cast</span></code> recipe, matching <code class="docutils literal notranslate"><span class="pre">nvidia/GLM-5.3-Flash-NVFP4</span></code>, and two GGML IQ2_S recipes for its routed experts: <code class="docutils literal notranslate"><span class="pre">models/zai-org/GLM-5.3-Flash-BF16/ptq/iq2_s_experts-q8_0_shared_dense-gptq</span></code> and, with weight-only NVFP4 on the experts’ down projections, <code class="docutils literal notranslate"><span class="pre">iq2_s_experts-nvfp4_down-q8_0_shared_dense-gptq</span></code>. Requires a Megatron-Bridge newer than the <code class="docutils literal notranslate"><span class="pre">nemo:26.10</span></code> container; see <code class="docutils literal notranslate"><span class="pre">examples/megatron_bridge/README.md</span></code>.</p></li>
+<li><p>Add GLM-5.3-Flash (<code class="docutils literal notranslate"><span class="pre">glm5_next</span></code>) support to <code class="docutils literal notranslate"><span class="pre">examples/megatron_bridge</span></code> PTQ and unified HF export with the <code class="docutils literal notranslate"><span class="pre">models/zai-org/GLM-5.3-Flash-BF16/ptq/nvfp4_experts_dense_mlp-kv_fp8_cast</span></code> recipe, matching <code class="docutils literal notranslate"><span class="pre">nvidia/GLM-5.3-Flash-NVFP4</span></code>, and two GGML IQ2_S recipes for its routed experts: <code class="docutils literal notranslate"><span class="pre">models/zai-org/GLM-5.3-Flash-BF16/ptq/iq2_s_experts-q8_0_shared_dense-gptq</span></code> and, with weight-only NVFP4 on the experts’ down projections, <code class="docutils literal notranslate"><span class="pre">iq2_s_experts-nvfp4_down-q8_0_shared_dense-gptq</span></code>. Requires a Megatron-Bridge newer than the <code class="docutils literal notranslate"><span class="pre">nemo:26.10</span></code> container; see <code class="docutils literal notranslate"><span class="pre">examples/megatron_bridge/README.md</span></code>. GGML-pinned Megatron checkpoints load at another tensor-parallel size through ModelOpt’s restores, except padded row-parallel weights, grouped experts at another expert tensor-parallel size, weights Megatron splits by component (e.g. Mamba <code class="docutils literal notranslate"><span class="pre">in_proj</span></code>) and Hadamard-rotated row-parallel weights whose rotation block the new size changes, which raise at restore. Sequential experts (<code class="docutils literal notranslate"><span class="pre">--no_moe_grouped_gemm</span></code>) still save their quantizer state with the dense tensor-parallel group, so their GGML checkpoints load at another tensor-parallel size only where expert and dense tensor parallelism change together.</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">modelopt.torch.utils.plugins.mbridge.read_megatron_checkpoint_layout</span></code> (needs Megatron-Bridge): call it immediately before Megatron-Bridge’s own loader loads a checkpoint into an already quantized model, with the exact checkpoint directory (e.g. <code class="docutils literal notranslate"><span class="pre">iter_*</span></code>) that load takes, so the model plans that load in the checkpoint’s layout. Without Megatron-Bridge, <code class="docutils literal notranslate"><span class="pre">modelopt.torch.opt.plugins.restore_sharded_modelopt_state</span></code> does the same for a checkpoint with ModelOpt state.</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">modelopt.torch.opt.plugins.forget_megatron_checkpoint_layout</span></code> (also in <code class="docutils literal notranslate"><span class="pre">modelopt.torch.utils.plugins.mbridge</span></code>): call it on every rank right after the load that used a layout ModelOpt’s restore or <code class="docutils literal notranslate"><span class="pre">read_megatron_checkpoint_layout</span></code> read, so later saves write the model’s own layout again.</p></li>
 </ul>
 <p><em>Sparsity</em></p>
 <ul class="simple">
@@ -601,6 +662,7 @@ AutoQuantize path and preserve their linear-attention fusion groups during mixed
 </ul>
 <p><strong>Backward Breaking Changes</strong></p>
 <ul class="simple">
+<li><p>Offline speculative-training <code class="docutils literal notranslate"><span class="pre">.pt</span></code> files now use <code class="docutils literal notranslate"><span class="pre">training.data_seed</span></code> (falling back to <code class="docutils literal notranslate"><span class="pre">training.seed</span></code>) to shuffle before applying <code class="docutils literal notranslate"><span class="pre">data.sample_size</span></code>, and model initialization now follows <code class="docutils literal notranslate"><span class="pre">training.seed</span></code>. Runs resumed from earlier versions may see a different sample order or selected subset.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">QDQAutotunerBase.export_onnx(output_path=...)</span></code> now returns <code class="docutils literal notranslate"><span class="pre">None</span></code> instead of serialized bytes. Omit <code class="docutils literal notranslate"><span class="pre">output_path</span></code> to keep the bytes-returning behavior, which remains subject to protobuf size limits.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">examples/hf_ptq/hf_ptq.py</span></code> launched by <code class="docutils literal notranslate"><span class="pre">torchrun</span></code> on more than one rank without <code class="docutils literal notranslate"><span class="pre">--use_fsdp2</span></code> now runs one distributed job instead of one independent run per process: an MoE that can shard its experts runs expert-parallel, any other model is replicated with each rank calibrating its own share of the data, and only rank 0 exports a replicated model. Such a launch refuses <code class="docutils literal notranslate"><span class="pre">--low_memory_mode</span></code>, <code class="docutils literal notranslate"><span class="pre">--use_seq_device_map</span></code>, <code class="docutils literal notranslate"><span class="pre">--offload_folder</span></code>, AutoQuantize recipes and, under expert parallelism, <code class="docutils literal notranslate"><span class="pre">--vllm_fakequant_export</span></code> and <code class="docutils literal notranslate"><span class="pre">--experts_implementation</span></code>, and any multi-rank launch now refuses layerwise-export recipes, the TensorRT-LLM checkpoint export and a <code class="docutils literal notranslate"><span class="pre">--device</span></code> other than <code class="docutils literal notranslate"><span class="pre">cuda</span></code>: launch without <code class="docutils literal notranslate"><span class="pre">torchrun</span></code> for them.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">examples/hf_ptq/hf_ptq.py</span> <span class="pre">--use_fsdp2</span></code> on more than one GPU now refuses calibration that keeps its statistics on each rank, which calibrated the ranks’ shards of a weight differently: AWQ-Lite, AWQ-Full, SVDQuant, local Hessian and imatrix, also as an AutoQuantize candidate (run them without <code class="docutils literal notranslate"><span class="pre">--use_fsdp2</span></code>). It also raises when a calibration batch runs out of GPU memory, instead of retrying it in smaller pieces: set <code class="docutils literal notranslate"><span class="pre">--batch_size</span></code> to one that fits.</p></li>
@@ -623,6 +685,7 @@ AutoQuantize path and preserve their linear-attention fusion groups during mixed
 <li><p><code class="docutils literal notranslate"><span class="pre">export_hf_checkpoint</span></code> now reads how a model is distributed from the plan recorded on it, and raises for an FSDP2-sharded model, or one in a multi-rank run, that carries none. <code class="docutils literal notranslate"><span class="pre">load_pretrained</span></code> and <code class="docutils literal notranslate"><span class="pre">examples/hf_ptq/hf_ptq.py</span> <span class="pre">--use_fsdp2</span></code> record it; for a model you distribute yourself (<code class="docutils literal notranslate"><span class="pre">fsdp2_wrap</span></code> and <code class="docutils literal notranslate"><span class="pre">parallel_load_and_prepare_fsdp2</span></code> record none), or export from several ranks as a DDP script does, record one with <code class="docutils literal notranslate"><span class="pre">modelopt.torch.utils.distributed.set_distribution_plan</span></code> before calibrating or exporting it, e.g. <code class="docutils literal notranslate"><span class="pre">DistributionPlan(world_size)</span></code> when every rank holds the whole model.</p></li>
 <li><p>Streaming speculative-decoding training’s vLLM connector (<code class="docutils literal notranslate"><span class="pre">modelopt.torch.speculative.plugins.rdma_hidden_states_connector</span></code>) now requires vLLM 0.22 or later. It is tested with vLLM 0.29 and later.</p></li>
 <li><p>The yes/no environment variables <code class="docutils literal notranslate"><span class="pre">MODELOPT_NVFP4_TRITON_SWEEP</span></code>, <code class="docutils literal notranslate"><span class="pre">MODELOPT_SKIP_WEIGHT_QUANT_CHECK</span></code> and <code class="docutils literal notranslate"><span class="pre">MODELOPT_TEGROUPED_COMPILE_WEIGHT_LOOP</span></code> now take <code class="docutils literal notranslate"><span class="pre">1</span></code>/<code class="docutils literal notranslate"><span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">true</span></code>/<code class="docutils literal notranslate"><span class="pre">false</span></code>, <code class="docutils literal notranslate"><span class="pre">yes</span></code>/<code class="docutils literal notranslate"><span class="pre">no</span></code> or <code class="docutils literal notranslate"><span class="pre">on</span></code>/<code class="docutils literal notranslate"><span class="pre">off</span></code> in any case and raise on any other value, which they used to ignore. <code class="docutils literal notranslate"><span class="pre">modelopt.env</span></code> documents every <code class="docutils literal notranslate"><span class="pre">MODELOPT_*</span></code> variable ModelOpt reads.</p></li>
+<li><p>The DFlash2, LiLiCorr, DSpark and Domino training forwards now return their metrics in one <code class="docutils literal notranslate"><span class="pre">draft_metrics</span></code> dict of detached 0-dim tensors (call <code class="docutils literal notranslate"><span class="pre">.item()</span></code> for a Python float), replacing <code class="docutils literal notranslate"><span class="pre">selector_metrics</span></code>, <code class="docutils literal notranslate"><span class="pre">lilicorr_metrics</span></code>, <code class="docutils literal notranslate"><span class="pre">dspark_metrics</span></code> and <code class="docutils literal notranslate"><span class="pre">domino_metrics</span></code>. DSpark’s <code class="docutils literal notranslate"><span class="pre">ce_loss</span></code>/<code class="docutils literal notranslate"><span class="pre">l1_loss</span></code>/<code class="docutils literal notranslate"><span class="pre">base_accuracy</span></code> are now <code class="docutils literal notranslate"><span class="pre">loss_ce</span></code>/<code class="docutils literal notranslate"><span class="pre">loss_tvd</span></code>/<code class="docutils literal notranslate"><span class="pre">backbone_accuracy</span></code>, and Domino’s <code class="docutils literal notranslate"><span class="pre">final_loss</span></code>/<code class="docutils literal notranslate"><span class="pre">base_loss</span></code>/<code class="docutils literal notranslate"><span class="pre">base_accuracy</span></code> are now <code class="docutils literal notranslate"><span class="pre">loss_final</span></code>/<code class="docutils literal notranslate"><span class="pre">loss_backbone</span></code>/<code class="docutils literal notranslate"><span class="pre">backbone_accuracy</span></code>.</p></li>
 </ul>
 <p><strong>Deprecations</strong></p>
 <ul class="simple">
@@ -675,6 +738,7 @@ AutoQuantize path and preserve their linear-attention fusion groups during mixed
 <li><p>Fix NVFP4 fake quantization (e.g. <code class="docutils literal notranslate"><span class="pre">NVFP4_DEFAULT_CFG</span></code>) with Triton 3.9, as in the PyTorch 26.11 container, on GPUs with compute capability 8.9 or newer: it failed with <code class="docutils literal notranslate"><span class="pre">NotImplementedError:</span> <span class="pre">Block</span> <span class="pre">pointers</span> <span class="pre">have</span> <span class="pre">been</span> <span class="pre">removed</span> <span class="pre">in</span> <span class="pre">favor</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">tensor</span> <span class="pre">descriptor</span> <span class="pre">API</span></code>.</p></li>
 <li><p>Fix the Hugging Face export of a quantized Wan VAE (<code class="docutils literal notranslate"><span class="pre">AutoencoderKLWan</span></code>), which declared NVFP4 or FP8 in its <code class="docutils literal notranslate"><span class="pre">quantization_config</span></code> but saved its <code class="docutils literal notranslate"><span class="pre">Conv3d</span></code> weights unquantized: NVFP4 weights are now packed with their scales, other formats raise an error, and <code class="docutils literal notranslate"><span class="pre">examples/diffusers</span></code> quantizes only the decoder convolutions that text-to-video calibration runs. Re-quantize affected VAEs with the updated example: a VAE restored with <code class="docutils literal notranslate"><span class="pre">--restore-from</span></code> from an older example checkpoint keeps its uncalibrated encoder quantizers, and exporting it now raises.</p></li>
 <li><p>The Hugging Face export of a diffusers model now raises an error, instead of writing a checkpoint without <code class="docutils literal notranslate"><span class="pre">input_scale</span></code>, when a component’s static input quantizers (e.g. NVFP4 or FP8) were never calibrated, as with Wan 2.2’s <code class="docutils literal notranslate"><span class="pre">transformer_2</span></code> calibrated with <code class="docutils literal notranslate"><span class="pre">--n-steps</span> <span class="pre">1</span></code>. Calibrate with enough denoising steps to run every quantized component and re-export.</p></li>
+<li><p>Nemotron-3.5-Super-VL exports made with Transformers 5.18 or newer now keep the config field names (such as <code class="docutils literal notranslate"><span class="pre">llm_config</span></code>) that serving frameworks need to load them. Re-export affected checkpoints.</p></li>
 </ul>
 <p><em>ONNX</em></p>
 <ul class="simple">
@@ -714,6 +778,8 @@ AutoQuantize path and preserve their linear-attention fusion groups during mixed
 <li><p>Nested <code class="docutils literal notranslate"><span class="pre">only_student_forward()</span></code> and <code class="docutils literal notranslate"><span class="pre">only_teacher_forward()</span></code> contexts now preserve the enclosing execution mode, including when an inner context is disabled or raises an exception.</p></li>
 <li><p>Fix Megatron Top-K/Top-P distillation gradients being multiplied by the tensor-parallel size when tensor parallelism is enabled; reported loss values are unchanged.</p></li>
 <li><p>Fix Megatron Top-K/Top-P distillation running out of memory at long sequence lengths with large vocabularies: since 0.48 its full-vocabulary normalizers kept several float32 copies of the logits alive. It now adds about one copy of the logits in their own dtype, and stays accurate for logits with a large common offset.</p></li>
+<li><p>Fix a gated (SwiGLU) MLP’s per-row <code class="docutils literal notranslate"><span class="pre">linear_fc1</span></code> weight quantizer state (e.g. FP8 per-channel, INT4 AWQ) loading on the wrong rows when a Megatron checkpoint is restored at another tensor parallelism through ModelOpt’s restores; they now also read the SwiGLU layout a later release will save. Saves keep the existing layout unless a previously read checkpoint layout is still active (<code class="docutils literal notranslate"><span class="pre">forget_megatron_checkpoint_layout</span></code> clears it).</p></li>
+<li><p>Fix Megatron-Core Mamba layers that ModelOpt NAS prunes or searches decoding with stale heads after the active heads change in eval mode, or after an export that reorders the heads: decode now uses the active heads’ <code class="docutils literal notranslate"><span class="pre">-exp(A_log)</span></code>.</p></li>
 </ul>
 <p><em>Misc</em></p>
 <ul class="simple">
@@ -1194,8 +1260,8 @@ directly together with ModelOpt PTQ in <code class="docutils literal notranslate
 <li><p>Fix <code class="docutils literal notranslate"><span class="pre">NotImplementedError:</span> <span class="pre">&quot;max_all_cuda&quot;</span> <span class="pre">not</span> <span class="pre">implemented</span> <span class="pre">for</span> <span class="pre">'Float8_e4m3fn'</span></code> during quantization calibration of models with natively FP8 (<code class="docutils literal notranslate"><span class="pre">float8_e4m3fn</span></code> / <code class="docutils literal notranslate"><span class="pre">float8_e5m2</span></code>) weights, such as DeepSeek-V3. FP8 dtypes implement no reduction (<code class="docutils literal notranslate"><span class="pre">max</span></code>/<code class="docutils literal notranslate"><span class="pre">amax</span></code>), <code class="docutils literal notranslate"><span class="pre">abs</span></code>, or elementwise <code class="docutils literal notranslate"><span class="pre">maximum</span></code> kernels, so <code class="docutils literal notranslate"><span class="pre">reduce_amax</span></code> now upcasts FP8 inputs to the default float dtype before reducing; the upcast is lossless and only affects the FP8 path.</p></li>
 </ul>
 </section>
-<section id="id10">
-<h2>0.44.0 (2026-05-13)<a class="headerlink" href="#id10" title="Link to this heading">#</a></h2>
+<section id="id11">
+<h2>0.44.0 (2026-05-13)<a class="headerlink" href="#id11" title="Link to this heading">#</a></h2>
 <p><strong>New Features</strong></p>
 <ul class="simple">
 <li><p>Add model-agnostic <a class="reference external" href="https://github.com/linkedin/Liger-Kernel" rel="noopener noreferrer" target="_blank">Liger kernel</a> fused loss support in <code class="docutils literal notranslate"><span class="pre">ModelOptHFTrainer</span></code> for any HuggingFace causal LM, with distributed param gathering for FSDP2, DeepSpeed ZeRO-3, and DDP. Extends HuggingFace’s built-in Liger integration which is limited to <a class="reference external" href="https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/transformers/monkey_patch.py" rel="noopener noreferrer" target="_blank">a fixed set of model architectures</a>, FSDP only, and CrossEntropy loss. ModelOpt additionally supports Liger fused KD loss (JSD) for knowledge distillation.</p></li>
@@ -1238,8 +1304,8 @@ directly together with ModelOpt PTQ in <code class="docutils literal notranslate
 <li><p>Add installation support for Python 3.14. Only basic unit tests are verified for now. Production usage still defaults to Python 3.12. Python 3.10 support will be dropped in the next release.</p></li>
 </ul>
 </section>
-<section id="id13">
-<h2>0.43.0 (2026-04-16)<a class="headerlink" href="#id13" title="Link to this heading">#</a></h2>
+<section id="id14">
+<h2>0.43.0 (2026-04-16)<a class="headerlink" href="#id14" title="Link to this heading">#</a></h2>
 <p><strong>Bug Fixes</strong></p>
 <ul class="simple">
 <li><p>ONNX Runtime dependency upgraded to 1.24 to solve missing graph outputs when using the TensorRT Execution Provider.</p></li>
@@ -1282,8 +1348,8 @@ directly together with ModelOpt PTQ in <code class="docutils literal notranslate
 <li><p>Enable experimental Python 3.13 wheel support and unit tests in CI/CD.</p></li>
 </ul>
 </section>
-<section id="id15">
-<h2>0.42.0 (2026-03-09)<a class="headerlink" href="#id15" title="Link to this heading">#</a></h2>
+<section id="id16">
+<h2>0.42.0 (2026-03-09)<a class="headerlink" href="#id16" title="Link to this heading">#</a></h2>
 <p><strong>Bug Fixes</strong></p>
 <ul class="simple">
 <li><p>Fix calibration data generation with multiple samples in the ONNX workflow.</p></li>
@@ -1306,8 +1372,8 @@ directly together with ModelOpt PTQ in <code class="docutils literal notranslate
 <li><p>Add distillation support for LTX-2. See <a class="reference external" href="https://github.com/NVIDIA/Model-Optimizer/tree/main/examples/diffusers/distillation" rel="noopener noreferrer" target="_blank">examples/diffusers/distillation/README.md</a> for more details.</p></li>
 </ul>
 </section>
-<section id="id18">
-<h2>0.41.0 (2026-01-20)<a class="headerlink" href="#id18" title="Link to this heading">#</a></h2>
+<section id="id19">
+<h2>0.41.0 (2026-01-20)<a class="headerlink" href="#id19" title="Link to this heading">#</a></h2>
 <p><strong>Bug Fixes</strong></p>
 <ul class="simple">
 <li><p>Fix Megatron KV Cache quantization checkpoint restore for QAT/QAD (device placement, amax sync across DP/TP, flash_decode compatibility).</p></li>
@@ -1339,8 +1405,8 @@ directly together with ModelOpt PTQ in <code class="docutils literal notranslate
 <li><p>Add <a class="reference external" href="https://github.com/NVIDIA/Model-Optimizer/tree/main/examples/windows/accuracy_benchmark/perplexity_metrics" rel="noopener noreferrer" target="_blank">Perplexity</a> and <a class="reference external" href="https://github.com/NVIDIA/Model-Optimizer/tree/main/examples/windows/accuracy_benchmark/kl_divergence_metrics" rel="noopener noreferrer" target="_blank">KL-Divergence</a> accuracy benchmarks.</p></li>
 </ul>
 </section>
-<section id="id19">
-<h2>0.40.0 (2025-12-12)<a class="headerlink" href="#id19" title="Link to this heading">#</a></h2>
+<section id="id20">
+<h2>0.40.0 (2025-12-12)<a class="headerlink" href="#id20" title="Link to this heading">#</a></h2>
 <p><strong>Bug Fixes</strong></p>
 <ul class="simple">
 <li><p>Fix a bug in FastNAS pruning (computer vision models) where the model parameters were sorted twice messing up the ordering.</p></li>
@@ -1370,8 +1436,8 @@ directly together with ModelOpt PTQ in <code class="docutils literal notranslate
 <li><p>Replace ONNX simplification package from <code class="docutils literal notranslate"><span class="pre">onnxsim</span></code> to <code class="docutils literal notranslate"><span class="pre">onnxslim</span></code>.</p></li>
 </ul>
 </section>
-<section id="id21">
-<h2>0.39.0 (2025-11-13)<a class="headerlink" href="#id21" title="Link to this heading">#</a></h2>
+<section id="id22">
+<h2>0.39.0 (2025-11-13)<a class="headerlink" href="#id22" title="Link to this heading">#</a></h2>
 <p><strong>Deprecations</strong></p>
 <ul class="simple">
 <li><p>Deprecated <code class="docutils literal notranslate"><span class="pre">modelopt.torch._deploy.utils.get_onnx_bytes</span></code> API. Please use <code class="docutils literal notranslate"><span class="pre">modelopt.torch._deploy.utils.get_onnx_bytes_and_metadata</span></code> instead to access the ONNX model bytes with external data. see <a class="reference external" href="https://github.com/NVIDIA/Model-Optimizer/tree/main/examples/onnx_ptq/download_example_onnx.py" rel="noopener noreferrer" target="_blank">examples/onnx_ptq/download_example_onnx.py</a> for example usage.</p></li>
@@ -1399,8 +1465,8 @@ directly together with ModelOpt PTQ in <code class="docutils literal notranslate
 <li><p>Added example for exporting QLoRA checkpoint for vLLM deployment. Refer to <a class="reference external" href="https://github.com/NVIDIA/Model-Optimizer/blob/79ef31bc7269ba4da0cfab446da5b64509cbfcef/examples/llm_qat/README.md#qlora-deployment" rel="noopener noreferrer" target="_blank">examples/llm_qat/README.md</a> for more details</p></li>
 </ul>
 </section>
-<section id="id22">
-<h2>0.37.0 (2025-10-08)<a class="headerlink" href="#id22" title="Link to this heading">#</a></h2>
+<section id="id23">
+<h2>0.37.0 (2025-10-08)<a class="headerlink" href="#id23" title="Link to this heading">#</a></h2>
 <p><strong>Deprecations</strong></p>
 <ul class="simple">
 <li><p>Deprecated ModelOpt’s custom docker images. Please use the PyTorch, TensorRT-LLM or TensorRT docker image directly or refer to the <a class="reference external" href="https://nvidia.github.io/Model-Optimizer/getting_started/2_installation.html" rel="noopener noreferrer" target="_blank">installation guide</a> for more details.</p></li>
@@ -1418,15 +1484,15 @@ directly together with ModelOpt PTQ in <code class="docutils literal notranslate
 <li><p>Add Minitron pruning example for Megatron-LM framework. See <a class="reference external" href="https://github.com/NVIDIA/Megatron-LM/tree/main/examples/post_training/modelopt" rel="noopener noreferrer" target="_blank">Megatron-LM/examples/post_training/modelopt</a> for more details.</p></li>
 </ul>
 </section>
-<section id="id24">
-<h2>0.35.1 (2025-09-20)<a class="headerlink" href="#id24" title="Link to this heading">#</a></h2>
+<section id="id25">
+<h2>0.35.1 (2025-09-20)<a class="headerlink" href="#id25" title="Link to this heading">#</a></h2>
 <p><strong>Bug Fixes</strong></p>
 <ul class="simple">
 <li><p>Import fixes</p></li>
 </ul>
 </section>
-<section id="id25">
-<h2>0.35.0 (2025-09-04)<a class="headerlink" href="#id25" title="Link to this heading">#</a></h2>
+<section id="id26">
+<h2>0.35.0 (2025-09-04)<a class="headerlink" href="#id26" title="Link to this heading">#</a></h2>
 <p><strong>Deprecations</strong></p>
 <ul class="simple">
 <li><p>Deprecate <code class="docutils literal notranslate"><span class="pre">torch&lt;2.6</span></code> support.</p></li>
@@ -1453,15 +1519,15 @@ ModelOpt trainers can be used as drop in replacement of the corresponding Huggin
 <li><p>Add unified HuggingFace model export support for quantized NVFP4 GPT-OSS models.</p></li>
 </ul>
 </section>
-<section id="id26">
-<h2>0.33.1 (2025-08-12)<a class="headerlink" href="#id26" title="Link to this heading">#</a></h2>
+<section id="id27">
+<h2>0.33.1 (2025-08-12)<a class="headerlink" href="#id27" title="Link to this heading">#</a></h2>
 <p><strong>Bug Fixes</strong></p>
 <ul class="simple">
 <li><p>Fix a Qwen3 MOE model export issue.</p></li>
 </ul>
 </section>
-<section id="id27">
-<h2>0.33.0 (2025-07-14)<a class="headerlink" href="#id27" title="Link to this heading">#</a></h2>
+<section id="id28">
+<h2>0.33.0 (2025-07-14)<a class="headerlink" href="#id28" title="Link to this heading">#</a></h2>
 <p><strong>Backward Breaking Changes</strong></p>
 <ul class="simple">
 <li><p>PyTorch dependencies for <code class="docutils literal notranslate"><span class="pre">modelopt.torch</span></code> features are no longer optional and <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">nvidia-modelopt</span></code> is now same as <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">nvidia-modelopt[torch]</span></code>.</p></li>
@@ -1483,8 +1549,8 @@ ModelOpt trainers can be used as drop in replacement of the corresponding Huggin
 <li><p>Model Optimizer for Windows now supports <a class="reference external" href="https://onnxruntime.ai/docs/execution-providers/TensorRTRTX-ExecutionProvider.html" rel="noopener noreferrer" target="_blank">NvTensorRtRtx</a> execution-provider.</p></li>
 </ul>
 </section>
-<section id="id28">
-<h2>0.31.0 (2025-06-05)<a class="headerlink" href="#id28" title="Link to this heading">#</a></h2>
+<section id="id29">
+<h2>0.31.0 (2025-06-05)<a class="headerlink" href="#id29" title="Link to this heading">#</a></h2>
 <p><strong>Backward Breaking Changes</strong></p>
 <ul class="simple">
 <li><dl class="simple">
@@ -1521,8 +1587,8 @@ ModelOpt trainers can be used as drop in replacement of the corresponding Huggin
 <li><p>Support <code class="docutils literal notranslate"><span class="pre">NemotronHForCausalLM</span></code>, <code class="docutils literal notranslate"><span class="pre">Qwen3ForCausalLM</span></code>, <code class="docutils literal notranslate"><span class="pre">Qwen3MoeForCausalLM</span></code> Megatron Core model import/export (from/to HuggingFace).</p></li>
 </ul>
 </section>
-<section id="id29">
-<h2>0.29.0 (2025-05-09)<a class="headerlink" href="#id29" title="Link to this heading">#</a></h2>
+<section id="id30">
+<h2>0.29.0 (2025-05-09)<a class="headerlink" href="#id30" title="Link to this heading">#</a></h2>
 <p><strong>Backward Breaking Changes</strong></p>
 <ul class="simple">
 <li><p>Refactor <code class="docutils literal notranslate"><span class="pre">SequentialQuantizer</span></code> to improve its implementation and maintainability while preserving its functionality.</p></li>
@@ -1556,15 +1622,15 @@ ModelOpt trainers can be used as drop in replacement of the corresponding Huggin
 <li><p>Add new example for torch quantization to ONNX for MXFP8, NVFP4 precision.</p></li>
 </ul>
 </section>
-<section id="id30">
-<h2>0.27.1 (2025-04-15)<a class="headerlink" href="#id30" title="Link to this heading">#</a></h2>
+<section id="id31">
+<h2>0.27.1 (2025-04-15)<a class="headerlink" href="#id31" title="Link to this heading">#</a></h2>
 <p><strong>New Features</strong></p>
 <ul class="simple">
 <li><p>Add experimental quantization support for Llama4, QwQ and Qwen MOE models.</p></li>
 </ul>
 </section>
-<section id="id31">
-<h2>0.27.0 (2025-04-03)<a class="headerlink" href="#id31" title="Link to this heading">#</a></h2>
+<section id="id32">
+<h2>0.27.0 (2025-04-03)<a class="headerlink" href="#id32" title="Link to this heading">#</a></h2>
 <p><strong>Deprecations</strong></p>
 <ul class="simple">
 <li><p>Deprecate real quantization configs, please use <a class="reference internal" href="generated/modelopt.torch.quantization.compress.html#modelopt.torch.quantization.compress" title="modelopt.torch.quantization.compress"><code class="xref py py-meth docutils literal notranslate"><span class="pre">mtq.compress</span></code></a> API for model compression after quantization.</p></li>
@@ -1600,8 +1666,8 @@ ModelOpt trainers can be used as drop in replacement of the corresponding Huggin
 <li><p>Quantization of T5 models is broken. Please use <code class="docutils literal notranslate"><span class="pre">nvidia-modelopt==0.25.0</span></code> with <code class="docutils literal notranslate"><span class="pre">transformers&lt;4.50</span></code> meanwhile.</p></li>
 </ul>
 </section>
-<section id="id32">
-<h2>0.25.0 (2025-03-03)<a class="headerlink" href="#id32" title="Link to this heading">#</a></h2>
+<section id="id33">
+<h2>0.25.0 (2025-03-03)<a class="headerlink" href="#id33" title="Link to this heading">#</a></h2>
 <p><strong>Deprecations</strong></p>
 <ul class="simple">
 <li><p>Deprecate Torch 2.1 support.</p></li>
@@ -1622,23 +1688,23 @@ It can be used for rotation based quantization methods, e.g. QuaRot. Users need 
 <li><p>Add end-to-end <a class="reference external" href="https://github.com/NVIDIA/Model-Optimizer/tree/main/examples/llm_autodeploy" rel="noopener noreferrer" target="_blank">AutoDeploy example for AutoQuant LLM models</a>.</p></li>
 </ul>
 </section>
-<section id="id33">
-<h2>0.23.2 (2025-02-19)<a class="headerlink" href="#id33" title="Link to this heading">#</a></h2>
+<section id="id34">
+<h2>0.23.2 (2025-02-19)<a class="headerlink" href="#id34" title="Link to this heading">#</a></h2>
 <p><strong>Bug Fixes</strong></p>
 <ul class="simple">
 <li><p>Fix export for Nvidia NeMo models.</p></li>
 </ul>
 </section>
-<section id="id34">
-<h2>0.23.1 (2025-02-14)<a class="headerlink" href="#id34" title="Link to this heading">#</a></h2>
+<section id="id35">
+<h2>0.23.1 (2025-02-14)<a class="headerlink" href="#id35" title="Link to this heading">#</a></h2>
 <p><strong>Bug Fixes</strong></p>
 <ul class="simple">
 <li><p>Set <code class="docutils literal notranslate"><span class="pre">torch.load(...,</span> <span class="pre">weights_only=False)</span></code> where Model Optimizer state is restored since torch 2.6 makes the default value to <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p></li>
 <li><p>Other minor fixes.</p></li>
 </ul>
 </section>
-<section id="id35">
-<h2>0.23.0 (2025-01-29)<a class="headerlink" href="#id35" title="Link to this heading">#</a></h2>
+<section id="id36">
+<h2>0.23.0 (2025-01-29)<a class="headerlink" href="#id36" title="Link to this heading">#</a></h2>
 <p><strong>Backward Breaking Changes</strong></p>
 <ul class="simple">
 <li><p>Support TensorRT-LLM to 0.17. Examples (e.g. benchmark task in llm_ptq) may not be fully compatible with TensorRT-LLM 0.15.</p></li>
@@ -1659,8 +1725,8 @@ It can be used for rotation based quantization methods, e.g. QuaRot. Users need 
 <li><p>The unified llama3.1 FP8 huggingface checkpoints can be deployed on <a class="reference external" href="https://github.com/sgl-project/sglang/pull/2535" rel="noopener noreferrer" target="_blank">SGLang</a>.</p></li>
 </ul>
 </section>
-<section id="id36">
-<h2>0.21.0 (2024-12-03)<a class="headerlink" href="#id36" title="Link to this heading">#</a></h2>
+<section id="id37">
+<h2>0.21.0 (2024-12-03)<a class="headerlink" href="#id37" title="Link to this heading">#</a></h2>
 <p><strong>Backward Breaking Changes</strong></p>
 <ul class="simple">
 <li><p>Support TensorRT-LLM to 0.15. Examples (e.g. benchmark task in llm_ptq) may not be fully compatible with TensorRT-LLM 0.14.</p></li>
@@ -1685,8 +1751,8 @@ It can be used for rotation based quantization methods, e.g. QuaRot. Users need 
 <li><p>Added deprecation warnings for Python 3.8, torch 2.0, and CUDA 11.x. Support will be dropped in the next release.</p></li>
 </ul>
 </section>
-<section id="id37">
-<h2>0.19.0 (2024-10-23)<a class="headerlink" href="#id37" title="Link to this heading">#</a></h2>
+<section id="id38">
+<h2>0.19.0 (2024-10-23)<a class="headerlink" href="#id38" title="Link to this heading">#</a></h2>
 <p><strong>Backward Breaking Changes</strong></p>
 <ul class="simple">
 <li><p>Deprecated the summarize task in the <code class="docutils literal notranslate"><span class="pre">llm_ptq</span></code> example.</p></li>
@@ -1724,8 +1790,8 @@ quantization for NeMo &amp; MCore models (in addition to HuggingFace models).</p
 </ul>
 <p>* <em>This version includes experimental features such as TensorRT deployment of ONNX INT4 models, PyTorch quantization and sparsity. These are currently unverified on Windows.</em></p>
 </section>
-<section id="id38">
-<h2>0.17.0 (2024-09-11)<a class="headerlink" href="#id38" title="Link to this heading">#</a></h2>
+<section id="id39">
+<h2>0.17.0 (2024-09-11)<a class="headerlink" href="#id39" title="Link to this heading">#</a></h2>
 <p><strong>Backward Breaking Changes</strong></p>
 <ul class="simple">
 <li><p>Deprecated <code class="docutils literal notranslate"><span class="pre">torch&lt;2.0</span></code> support.</p></li>
@@ -1760,8 +1826,8 @@ no longer needed for supporting distributed data and tensor parallelism in quant
 a future release.</p></li>
 </ul>
 </section>
-<section id="id39">
-<h2>0.15.0 (2024-07-25)<a class="headerlink" href="#id39" title="Link to this heading">#</a></h2>
+<section id="id40">
+<h2>0.15.0 (2024-07-25)<a class="headerlink" href="#id40" title="Link to this heading">#</a></h2>
 <p><strong>Backward Breaking Changes</strong></p>
 <ul class="simple">
 <li><p>Deprecated <code class="xref py py-class docutils literal notranslate"><span class="pre">QuantDescriptor</span></code>.
@@ -1793,8 +1859,8 @@ Hugging Face models with namings aligned with its original checkpoints.</p></li>
 <li><p>Added deprecation warning for <code class="docutils literal notranslate"><span class="pre">torch&lt;2.0</span></code>. Support will be dropped in next release.</p></li>
 </ul>
 </section>
-<section id="id40">
-<h2>0.13.0 (2024-06-14)<a class="headerlink" href="#id40" title="Link to this heading">#</a></h2>
+<section id="id41">
+<h2>0.13.0 (2024-06-14)<a class="headerlink" href="#id41" title="Link to this heading">#</a></h2>
 <p><strong>Backward Breaking Changes</strong></p>
 <ul class="simple">
 <li><p><a class="reference external" href="https://github.com/NVIDIA/Model-Optimizer/tree/main/examples/llm_ptq" rel="noopener noreferrer" target="_blank">PTQ examples</a> have been
@@ -1811,8 +1877,8 @@ upgraded to use TensorRT-LLM 0.10.</p></li>
 <li><p>(Experimental) Python 3.12 support added.</p></li>
 </ul>
 </section>
-<section id="id42">
-<h2>0.11.0 (2024-05-07)<a class="headerlink" href="#id42" title="Link to this heading">#</a></h2>
+<section id="id43">
+<h2>0.11.0 (2024-05-07)<a class="headerlink" href="#id43" title="Link to this heading">#</a></h2>
 <p><strong>Backward Breaking Changes</strong></p>
 <ul class="simple">
 <li><p>[!!!] The package was renamed from <code class="docutils literal notranslate"><span class="pre">ammo</span></code> to <code class="docutils literal notranslate"><span class="pre">modelopt</span></code>. The new full product
